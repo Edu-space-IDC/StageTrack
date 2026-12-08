@@ -114,6 +114,13 @@ MainComponent::MainComponent()
                                                          .withBackgroundColour(juce::Colour(kBg))));
         addAndMakeVisible(*browser);
         browser->goToURL(server->getUrl() + "?launch=" + juce::String((int64_t)juce::Time::getCurrentTime().toMilliseconds()));
+        splashBrowser = std::make_unique<juce::WebBrowserComponent>(
+            Opt{}.withBackend(Opt::Backend::webview2)
+                 .withWinWebView2Options(Opt::WinWebView2{}.withUserDataFolder(userData)
+                                                         .withBackgroundColour(juce::Colour(0xff05030f))));
+        addAndMakeVisible(*splashBrowser);
+        const juce::MemoryBlock splashHtml(BinaryData::splash_html, (size_t) BinaryData::splash_htmlSize);
+        splashBrowser->goToURL("data:text/html;charset=utf-8;base64," + splashHtml.toBase64Encoding());
     }
     if (!hadDevice) bridge->toast("No hay salida de audio. Usa el botón «Audio» para elegir una.", true);
     startTimer(1000);
@@ -124,6 +131,7 @@ MainComponent::~MainComponent()
     stopTimer();
     devices.removeChangeListener(this);
     browser.reset();
+    splashBrowser.reset();
     server.reset();
     if (bridge) bridge->shutdown();
     devices.removeAudioCallback(&engine);
@@ -158,6 +166,7 @@ void MainComponent::paint(juce::Graphics& g)
 void MainComponent::resized()
 {
     if (browser != nullptr) browser->setBounds(getLocalBounds());
+    if (splashBrowser != nullptr) splashBrowser->setBounds(getLocalBounds());
 }
 
 void MainComponent::changeListenerCallback(juce::ChangeBroadcaster*)
@@ -174,6 +183,10 @@ void MainComponent::changeListenerCallback(juce::ChangeBroadcaster*)
 
 void MainComponent::timerCallback()
 {
+    if (splashBrowser != nullptr && --splashTicksRemaining <= 0) {
+        removeChildComponent(splashBrowser.get());
+        splashBrowser.reset();
+    }
     const bool hasDevice = devices.getCurrentAudioDevice() != nullptr;
     if (hadDevice && !hasDevice) {
         engine.setPlaying(false);
@@ -243,7 +256,7 @@ void MainComponent::onHostMessage(const juce::String& msg)
     }
     else if (msg.startsWith("exportSequence|")) {
         const auto payload = juce::JSON::parse(msg.fromFirstOccurrenceOf("|", false, false));
-        const auto suggestedName = payload.getProperty("name", juce::String("StageTracks-sequence")).toString();
+        const auto suggestedName = payload.getProperty("name", juce::String("StageCue-sequence")).toString();
         pickToExportSequence(suggestedName);
     }
 }
@@ -260,7 +273,7 @@ void MainComponent::downloadUpdateInstaller(const juce::String& url, bool autoIn
     const auto folder = juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory)
                             .getChildFile("StageTracks").getChildFile("Updates");
     folder.createDirectory();
-    const auto installer = folder.getChildFile("StageTracks-Setup-windows-x64.exe");
+    const auto installer = folder.getChildFile("StageCue-Setup-windows-x64.exe");
     auto safe = juce::Component::SafePointer<MainComponent>(this);
     std::thread([safe, url, installer, autoInstall] {
         juce::String error;
@@ -318,7 +331,7 @@ void MainComponent::downloadUpdateInstaller(const juce::String& url, bool autoIn
                 }
                 return;
             }
-            if (safe->bridge) safe->bridge->toast("Instalador abierto. Guarda tu secuencia y confirma el cierre para actualizar StageTracks.", false);
+            if (safe->bridge) safe->bridge->toast("Instalador abierto. Guarda tu secuencia y confirma el cierre para actualizar StageCue.", false);
         });
     }).detach();
 }
@@ -326,7 +339,7 @@ void MainComponent::downloadUpdateInstaller(const juce::String& url, bool autoIn
 void MainComponent::showUpdateProgress(int percent, const juce::String& message)
 {
     if (browser == nullptr) return;
-    const auto script = "if(typeof window.receiveStageTracksUpdateProgress==='function')window.receiveStageTracksUpdateProgress("
+    const auto script = "if(typeof window.receiveStageCueUpdateProgress==='function')window.receiveStageCueUpdateProgress("
                         + juce::String(percent) + "," + juce::JSON::toString(juce::var(message)) + ");";
     browser->evaluateJavascript(script);
 }
@@ -384,7 +397,7 @@ void MainComponent::pickToSave()
 void MainComponent::pickToExportSequence(const juce::String& suggestedName)
 {
     auto fileName = suggestedName.replaceCharacters("\\/:*?\"<>|", "---------").trim().substring(0, 100);
-    if (fileName.isEmpty()) fileName = "StageTracks-sequence";
+    if (fileName.isEmpty()) fileName = "StageCue-sequence";
     const auto initial = juce::File::getSpecialLocation(juce::File::userDocumentsDirectory)
                              .getChildFile(fileName + ".rpseq");
     chooser = std::make_unique<juce::FileChooser>("Exportar secuencia", initial, "*.rpseq");

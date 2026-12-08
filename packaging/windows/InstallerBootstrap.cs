@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -10,9 +11,9 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("StageTracks Setup")]
-[assembly: AssemblyProduct("StageTracks")]
-[assembly: AssemblyCompany("StageTracks")]
+[assembly: AssemblyTitle("StageCue Setup")]
+[assembly: AssemblyProduct("StageCue")]
+[assembly: AssemblyCompany("StageCue")]
 [assembly: AssemblyVersion("0.5.34.0")]
 [assembly: AssemblyFileVersion("0.5.34.0")]
 
@@ -61,7 +62,7 @@ internal sealed class SetupForm : Form
         string standardPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "StageTracks");
         using (RegistryKey key = Registry.CurrentUser.OpenSubKey("Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\StageTracks"))
             defaultPath = Convert.ToString(key == null ? null : key.GetValue("InstallLocation")) ?? standardPath;
-        Text = "StageTracks Setup";
+        Text = "StageCue Setup";
         ClientSize = new Size(760, 500);
         MinimumSize = new Size(760, 500);
         MaximumSize = new Size(760, 500);
@@ -136,7 +137,7 @@ internal sealed class SetupForm : Form
         header.Controls.Add(logo);
 
         Label title = new Label();
-        title.Text = "Instalar StageTracks";
+        title.Text = "Instalar StageCue";
         title.Font = new Font("Segoe UI Semibold", 21F, FontStyle.Bold);
         title.ForeColor = Color.White;
         title.AutoSize = true;
@@ -157,7 +158,7 @@ internal sealed class SetupForm : Form
         version.Location = new Point(108, 91);
         header.Controls.Add(version);
 
-        setupHeading.Text = "Elige dónde instalar StageTracks";
+        setupHeading.Text = "Elige dónde instalar StageCue";
         setupHeading.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
         setupHeading.ForeColor = Color.FromArgb(245, 247, 249);
         setupHeading.AutoSize = true;
@@ -187,7 +188,7 @@ internal sealed class SetupForm : Form
         browseButton.Click += Browse;
         Controls.Add(browseButton);
 
-        explanation.Text = "El instalador copiará StageTracks, los pads y los archivos necesarios a esta carpeta.";
+        explanation.Text = "El instalador copiará StageCue, los pads y los archivos necesarios a esta carpeta.";
         explanation.ForeColor = Color.FromArgb(195, 203, 210);
         explanation.AutoSize = true;
         explanation.Location = new Point(32, 250);
@@ -200,7 +201,7 @@ internal sealed class SetupForm : Form
         desktopShortcut.ForeColor = Color.FromArgb(225, 230, 235);
         Controls.Add(desktopShortcut);
 
-        status.Text = "Elige dónde instalar StageTracks y pulsa Instalar.";
+        status.Text = "Elige dónde instalar StageCue y pulsa Instalar.";
         status.ForeColor = Color.FromArgb(205, 213, 220);
         status.AutoSize = false;
         status.Location = new Point(32, 329);
@@ -221,7 +222,7 @@ internal sealed class SetupForm : Form
         percent.Visible = false;
         Controls.Add(percent);
 
-        launchAfterInstall.Text = "Abrir StageTracks al finalizar";
+        launchAfterInstall.Text = "Abrir StageCue al finalizar";
         launchAfterInstall.Checked = true;
         launchAfterInstall.AutoSize = true;
         launchAfterInstall.Location = new Point(28, 178);
@@ -241,7 +242,7 @@ internal sealed class SetupForm : Form
         successIcon.Location = new Point(28, 27);
         successPanel.Controls.Add(successIcon);
         Label successTitle = new Label();
-        successTitle.Text = "StageTracks está instalado";
+        successTitle.Text = "StageCue está instalado";
         successTitle.Font = new Font("Segoe UI Semibold", 16F, FontStyle.Bold);
         successTitle.ForeColor = Color.FromArgb(241, 245, 242);
         successTitle.AutoSize = true;
@@ -356,7 +357,7 @@ internal sealed class SetupForm : Form
     {
         using (FolderBrowserDialog dialog = new FolderBrowserDialog())
         {
-            dialog.Description = "Elige la carpeta donde se instalará StageTracks.";
+            dialog.Description = "Elige la carpeta donde se instalará StageCue.";
             dialog.ShowNewFolderButton = true;
             if (Directory.Exists(pathBox.Text)) dialog.SelectedPath = pathBox.Text;
             if (dialog.ShowDialog(this) == DialogResult.OK) pathBox.Text = dialog.SelectedPath;
@@ -375,19 +376,20 @@ internal sealed class SetupForm : Form
         }
         catch (Exception ex) { MessageBox.Show(this, ex.Message, "Ubicación no válida", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
 
-        Process[] running = Process.GetProcessesByName("StageTracks");
+        Process[] running = Process.GetProcessesByName("StageCue").Concat(Process.GetProcessesByName("StageTracks")).ToArray();
         foreach (Process process in running)
         {
             try
             {
                 string runningPath = process.MainModule == null ? "" : process.MainModule.FileName;
-                if (!String.Equals(Path.GetFullPath(runningPath), Path.Combine(installPath, "StageTracks.exe"), StringComparison.OrdinalIgnoreCase)) continue;
+                if (!String.Equals(Path.GetFullPath(runningPath), Path.Combine(installPath, "StageCue.exe"), StringComparison.OrdinalIgnoreCase)
+                    && !String.Equals(Path.GetFullPath(runningPath), Path.Combine(installPath, "StageTracks.exe"), StringComparison.OrdinalIgnoreCase)) continue;
                 if (process.MainWindowHandle != IntPtr.Zero)
                 {
                     process.CloseMainWindow();
                     if (!process.WaitForExit(60000))
                     {
-                        MessageBox.Show(this, "Cierra StageTracks antes de continuar con la instalación.", "StageTracks está abierto", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(this, "Cierra StageCue antes de continuar con la instalación.", "StageCue está abierto", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         return;
                     }
                 }
@@ -462,7 +464,7 @@ internal sealed class SetupForm : Form
             CreateShortcuts();
             RegisterSequenceFileAssociation();
             RegisterUninstaller();
-            SetProgress(100, "StageTracks quedó instalado.");
+            SetProgress(100, "StageCue quedó instalado.");
             BeginInvoke((MethodInvoker)delegate { InstallationCompleted(); });
         }
         catch (Exception ex)
@@ -498,12 +500,18 @@ internal sealed class SetupForm : Form
 
     private void CreateShortcuts()
     {
-        string executable = Path.Combine(installPath, "StageTracks.exe");
-        string startMenu = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "Programs", "StageTracks");
+        string executable = Path.Combine(installPath, "StageCue.exe");
+        string programs = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "Programs");
+        string legacyStartMenu = Path.Combine(programs, "StageTracks");
+        string startMenu = Path.Combine(programs, "StageCue");
+        if (Directory.Exists(legacyStartMenu)) Directory.Delete(legacyStartMenu, true);
+        string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+        string legacyDesktopShortcut = Path.Combine(desktop, "StageTracks.lnk");
+        if (File.Exists(legacyDesktopShortcut)) File.Delete(legacyDesktopShortcut);
         Directory.CreateDirectory(startMenu);
-        MakeShortcut(Path.Combine(startMenu, "StageTracks.lnk"), executable, Path.Combine(installPath, "app-icon.ico"));
+        MakeShortcut(Path.Combine(startMenu, "StageCue.lnk"), executable, Path.Combine(installPath, "app-icon.ico"));
         if (createDesktopShortcut)
-            MakeShortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "StageTracks.lnk"), executable, Path.Combine(installPath, "app-icon.ico"));
+            MakeShortcut(Path.Combine(desktop, "StageCue.lnk"), executable, Path.Combine(installPath, "app-icon.ico"));
     }
 
     private void RegisterUninstaller()
@@ -512,11 +520,11 @@ internal sealed class SetupForm : Form
         if (key == null) return;
         try
         {
-            string executable = Path.Combine(installPath, "StageTracks.exe");
+            string executable = Path.Combine(installPath, "StageCue.exe");
             string uninstall = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"" + Path.Combine(installPath, "uninstall.ps1") + "\"";
-            key.SetValue("DisplayName", "StageTracks");
+            key.SetValue("DisplayName", "StageCue");
             key.SetValue("DisplayVersion", "0.5.34");
-            key.SetValue("Publisher", "StageTracks");
+            key.SetValue("Publisher", "StageCue");
             key.SetValue("InstallLocation", installPath);
             key.SetValue("DisplayIcon", Path.Combine(installPath, "app-icon.ico"));
             key.SetValue("UninstallString", uninstall);
@@ -533,7 +541,7 @@ internal sealed class SetupForm : Form
         const string backupPath = "Software\\StageTracks\\FileAssociationBackup";
         const string capabilitiesPath = "Software\\StageTracks\\Capabilities";
         string iconPath = Path.Combine(installPath, "app-icon.ico");
-        string executable = Path.Combine(installPath, "StageTracks.exe");
+        string executable = Path.Combine(installPath, "StageCue.exe");
 
         using (RegistryKey extension = Registry.CurrentUser.CreateSubKey(extensionPath))
         using (RegistryKey backup = Registry.CurrentUser.CreateSubKey(backupPath))
@@ -553,9 +561,9 @@ internal sealed class SetupForm : Form
 
         using (RegistryKey type = Registry.CurrentUser.CreateSubKey("Software\\Classes\\" + progId))
         {
-            if (type == null) throw new InvalidOperationException("No se pudo registrar StageTracks como aplicación para secuencias.");
-            type.SetValue("", "StageTracks", RegistryValueKind.String);
-            type.SetValue("FriendlyTypeName", "StageTracks", RegistryValueKind.String);
+            if (type == null) throw new InvalidOperationException("No se pudo registrar StageCue como aplicación para secuencias.");
+            type.SetValue("", "StageCue", RegistryValueKind.String);
+            type.SetValue("FriendlyTypeName", "StageCue", RegistryValueKind.String);
             using (RegistryKey icon = type.CreateSubKey("DefaultIcon"))
                 if (icon != null) icon.SetValue("", iconPath + ",0", RegistryValueKind.String);
             using (RegistryKey command = type.CreateSubKey("shell\\open\\command"))
@@ -563,13 +571,13 @@ internal sealed class SetupForm : Form
         }
 
         using (RegistryKey registered = Registry.CurrentUser.CreateSubKey("Software\\RegisteredApplications"))
-            if (registered != null) registered.SetValue("StageTracks", capabilitiesPath, RegistryValueKind.String);
+            if (registered != null) registered.SetValue("StageCue", capabilitiesPath, RegistryValueKind.String);
         using (RegistryKey capabilities = Registry.CurrentUser.CreateSubKey(capabilitiesPath))
         {
             if (capabilities != null)
             {
-                capabilities.SetValue("ApplicationName", "StageTracks", RegistryValueKind.String);
-                capabilities.SetValue("ApplicationDescription", "Reproduce secuencias de StageTracks", RegistryValueKind.String);
+                capabilities.SetValue("ApplicationName", "StageCue", RegistryValueKind.String);
+                capabilities.SetValue("ApplicationDescription", "Reproduce secuencias de StageCue", RegistryValueKind.String);
                 capabilities.SetValue("ApplicationIcon", iconPath + ",0", RegistryValueKind.String);
                 using (RegistryKey associations = capabilities.CreateSubKey("FileAssociations"))
                     if (associations != null) associations.SetValue(".rpseq", progId, RegistryValueKind.String);
@@ -609,7 +617,7 @@ internal sealed class SetupForm : Form
         installing = false; completed = true;
         progress.Value = 100; percent.Text = "100%";
         successPath.Text = "Ubicación: " + installPath;
-        status.Text = "Instalación completada. Puedes abrir StageTracks ahora o cerrar el instalador.";
+        status.Text = "Instalación completada. Puedes abrir StageCue ahora o cerrar el instalador.";
         locationLabel.Visible = false;
         pathBox.Visible = false;
         browseButton.Visible = false;
@@ -639,7 +647,7 @@ internal sealed class SetupForm : Form
         pathBox.Enabled = true; browseButton.Enabled = true; desktopShortcut.Enabled = true;
         cancelButton.Enabled = true;
         installButton.Enabled = true; installButton.Text = "Reintentar";
-        MessageBox.Show(this, "No se pudo instalar StageTracks:\n" + message, "Error de instalación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        MessageBox.Show(this, "No se pudo instalar StageCue:\n" + message, "Error de instalación", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
 
     private void Finish(object sender, EventArgs e)
@@ -652,8 +660,8 @@ internal sealed class SetupForm : Form
         if (installing) { e.Cancel = true; return; }
         if (completed && launchAfterInstall.Checked)
         {
-            try { Process.Start(new ProcessStartInfo(Path.Combine(installPath, "StageTracks.exe")) { WorkingDirectory = installPath, UseShellExecute = true }); }
-            catch (Exception ex) { MessageBox.Show(this, "StageTracks quedó instalado, pero no se pudo abrir:\n" + ex.Message, "StageTracks", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+            try { Process.Start(new ProcessStartInfo(Path.Combine(installPath, "StageCue.exe")) { WorkingDirectory = installPath, UseShellExecute = true }); }
+            catch (Exception ex) { MessageBox.Show(this, "StageCue quedó instalado, pero no se pudo abrir:\n" + ex.Message, "StageCue", MessageBoxButtons.OK, MessageBoxIcon.Warning); }
         }
     }
 }

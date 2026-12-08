@@ -1,6 +1,6 @@
 {
   "version": "0.5.34",
-  "intro": "StageTracks 0.5.34 muestra el progreso de descarga al actualizar.",
+  "intro": "StageCue 0.5.34 muestra el progreso de descarga al actualizar.",
   "implementations": [
     "La barra de actualización ahora refleja el progreso recibido por la aplicación.",
     "Cuando el servidor no indica el tamaño total, muestra los MB descargados y una barra animada."

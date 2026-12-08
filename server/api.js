@@ -123,7 +123,7 @@ if (driveStorageEnabled) {
 // downloads usable from other DAWs by exposing the archive with a .zip name.
 let packageNamesMigrated = false;
 for (const item of entries) {
-  const currentName = String(item.downloadName || `${item.name || 'StageTracks'}.rpseq`);
+  const currentName = String(item.downloadName || `${item.name || 'StageCue'}.rpseq`);
   if (!/\.zip$/i.test(currentName)) {
     item.downloadName = currentName.replace(/\.[^.]*$/, '') + '.zip';
     packageNamesMigrated = true;
@@ -281,7 +281,7 @@ const allowedCorsOrigins = new Set([
   ...String(process.env.CORS_ORIGINS || '').split(','),
   'https://stagetrack-project.vercel.app',
 ].map((origin) => origin.trim()).filter(Boolean));
-function isStageTracksLoopbackOrigin(origin) {
+function isStageCueLoopbackOrigin(origin) {
   try {
     const url = new URL(origin);
     const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname.toLowerCase());
@@ -292,7 +292,7 @@ function isStageTracksLoopbackOrigin(origin) {
 app.use((req, res, next) => {
   const origin = req.get('Origin');
   if (!origin || allowedCorsOrigins.has('*')) res.setHeader('Access-Control-Allow-Origin', '*');
-  else if (allowedCorsOrigins.has(origin) || isStageTracksLoopbackOrigin(origin)) res.setHeader('Access-Control-Allow-Origin', origin);
+  else if (allowedCorsOrigins.has(origin) || isStageCueLoopbackOrigin(origin)) res.setHeader('Access-Control-Allow-Origin', origin);
   res.vary('Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization,Range');
@@ -319,7 +319,7 @@ if (driveStorageEnabled) {
 } else {
   app.use('/media', express.static(coverDir, { fallthrough: false, maxAge: '1d' }));
 }
-app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'StageTracks Community', version: 1 }));
+app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'StageCue Community', version: 1 }));
 app.post('/api/feedback', async (req, res, next) => {
   const now = Date.now(), key = req.ip || req.socket.remoteAddress || 'unknown';
   const recent = (feedbackPerMinute.get(key) || []).filter((time) => now - time < 60_000);
@@ -622,4 +622,4 @@ if (await import('node:fs/promises').then(({ access }) => access(path.join(root,
   app.use(express.static(path.join(root, 'dist')));
   app.get('*path', (_req, res) => res.sendFile(path.join(root, 'dist', 'index.html')));
 }
-app.listen(port, host, () => console.log(`StageTracks Community API escuchando en http://${host}:${port}`));
+app.listen(port, host, () => console.log(`StageCue Community API escuchando en http://${host}:${port}`));

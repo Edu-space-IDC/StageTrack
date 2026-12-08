@@ -4,10 +4,10 @@
 #include <windows.h>
 #endif
 
-class StageTracksApplication final : public juce::JUCEApplication
+class StageCueApplication final : public juce::JUCEApplication
 {
 public:
-    const juce::String getApplicationName() override { return "StageTracks"; }
+    const juce::String getApplicationName() override { return "StageCue"; }
     const juce::String getApplicationVersion() override { return STAGETRACKS_APP_VERSION; }
     bool moreThanOneInstanceAllowed() override { return true; }
     void initialise(const juce::String&) override
@@ -24,7 +24,7 @@ public:
     void shutdown() override { window.reset(); }
     class Window final : public juce::DocumentWindow, public juce::FileDragAndDropTarget {
     public:
-        explicit Window(juce::Array<juce::File> files) : DocumentWindow("StageTracks", juce::Colour(0xff07080a), DocumentWindow::allButtons)
+        explicit Window(juce::Array<juce::File> files) : DocumentWindow("StageCue", juce::Colour(0xff07080a), DocumentWindow::allButtons)
         {
             setUsingNativeTitleBar(true); setContentOwned(new MainComponent(), true);
             setResizable(true,true);setResizeLimits(520,480,10000,10000);
@@ -89,4 +89,4 @@ private:
     std::unique_ptr<Window> window;
 };
 
-START_JUCE_APPLICATION(StageTracksApplication)
+START_JUCE_APPLICATION(StageCueApplication)

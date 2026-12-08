@@ -6,7 +6,7 @@
 #include <vector>
 #include "AudioEngine.h"
 
-// Puente entre la interfaz web (copiada de REAPER Playback) y el motor de audio de StageTracks.
+// Puente entre la interfaz web (copiada de REAPER Playback) y el motor de audio de StageCue.
 // Habla el mismo protocolo que la interfaz espera ("/_/": TRANSPORT, TRACK, GET/SET, EXTSTATE...),
 // de modo que el HTML funciona sin cambios. Aqui vive tambien la biblioteca de canciones,
 // las caratulas (tal cual las guarda REAPER Playback: una cadena data: por cancion) y la carga de .rpseq/.zip.

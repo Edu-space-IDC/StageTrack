@@ -185,7 +185,7 @@ private:
         float currentGain = 0.0f, rampTarget = 0.0f, rampStep = 0.0f;
         int rampRemaining = 0;
     };
-    juce::TimeSliceThread padReadAhead { "StageTracks pad audio" };
+    juce::TimeSliceThread padReadAhead { "StageCue pad audio" };
     std::array<PadVoice, 24> padVoices;
     std::atomic<int> activePad { -1 };
     std::atomic<int> restartPad { -1 };

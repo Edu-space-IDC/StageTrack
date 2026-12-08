@@ -10,7 +10,7 @@
 namespace {
 struct FnJob final : juce::ThreadPoolJob
 {
-    explicit FnJob(std::function<void()> f) : ThreadPoolJob("StageTracks task"), fn(std::move(f)) {}
+    explicit FnJob(std::function<void()> f) : ThreadPoolJob("StageCue task"), fn(std::move(f)) {}
     JobStatus runJob() override { fn(); return jobHasFinished; }
     std::function<void()> fn;
 };
@@ -764,7 +764,7 @@ void PlayerBridge::openPaths(const juce::Array<juce::File>& files)
         juce::Array<juce::File> audio;
         for (const auto& f : files) {
             if (f.hasFileExtension("rpseq") || f.hasFileExtension("zip")) { loadSequence(f); addRecent(f); }
-            else if (f.hasFileExtension("rpp")) toast("Los proyectos .rpp todavía no se pueden abrir en StageTracks. Usa .rpseq o .zip.", true);
+            else if (f.hasFileExtension("rpp")) toast("Los proyectos .rpp todavía no se pueden abrir en StageCue. Usa .rpseq o .zip.", true);
             else if (isAudioPath(f)) audio.add(f);
             else toast("Formato no soportado: " + f.getFileName(), true);
         }
@@ -916,7 +916,7 @@ bool PlayerBridge::saveSequenceFile(const juce::File& destination, juce::String&
     }
     const auto manifest = juce::JSON::toString(juce::var(root), true);
     auto manifestName = song->name.replaceCharacters("\\/:*?\"<>|", "---------").trim().substring(0, 100);
-    if (manifestName.isEmpty()) manifestName = "StageTracks";
+    if (manifestName.isEmpty()) manifestName = "StageCue";
     archive.addEntry(std::make_unique<juce::MemoryInputStream>(manifest.toRawUTF8(), manifest.getNumBytesAsUTF8(), true), 6, manifestName + ".rpseq", juce::Time::getCurrentTime());
     for (const auto& source : song->sources) {
         const juce::File media(source.path);
@@ -1713,7 +1713,7 @@ void PlayerBridge::execCommand(const juce::String& cmd)
     auto P = [&](int i) { return i < parts.size() ? parts[i] : juce::String(); };
     auto* s = activeSongPtr();
     const auto none = juce::String("Abre o crea una canción primero.");
-    const auto unsupported = juce::String("No disponible en StageTracks todavía.");
+    const auto unsupported = juce::String("No disponible en StageCue todavía.");
 
     if (kind == "stopson") {
         const int i = P(1).getIntValue();
@@ -1893,7 +1893,7 @@ void PlayerBridge::execCommand(const juce::String& cmd)
         saveLibrary();
         result(nonce, true, "Envío al Master actualizado.");
     } else if (kind == "radd") {
-        result(nonce, false, "StageTracks no tiene envíos entre pistas: usa las salidas directas de cada pista.");
+        result(nonce, false, "StageCue no tiene envíos entre pistas: usa las salidas directas de cada pista.");
     } else {
         // add, move, folder*...
         if (!kind.isEmpty()) result(nonce, true, unsupported);

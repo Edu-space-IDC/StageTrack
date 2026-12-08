@@ -1,11 +1,11 @@
-# Publicar una secuencia en StageTracks Community
+# Publicar una secuencia en StageCue Community
 
 ## El archivo requerido
 
 Sube **un paquete `.rpseq` autocontenido** o un `.zip`. Un `.rpseq` autocontenido es un ZIP renombrado a `.rpseq` y contiene:
 
 ```text
-Mi canción.rpseq       # manifiesto JSON de StageTracks
+Mi canción.rpseq       # manifiesto JSON de StageCue
 audio/
   guia.mp3
   piano.wav
@@ -25,7 +25,7 @@ Formatos de audio admitidos: MP3, WAV, FLAC, OGG, M4A, AIFF y WMA. El paquete pu
 - Tonalidad, género y carátula cuadrada opcional.
 - La carátula puede buscarse automáticamente por canción/artista en el catálogo de Apple Music y luego elegirse, o se puede subir una imagen JPG, PNG o WebP (hasta 8 MB).
 
-La portada escogida identifica la publicación en la página. Para que también se abra dentro de StageTracks, incluye la imagen en `cover/` dentro del ZIP y apunta a ella (por ejemplo, `cover/01.jpg`) con el campo `cover` del manifiesto. La app ajusta la imagen al recuadro de la lista.
+La portada escogida identifica la publicación en la página. Para que también se abra dentro de StageCue, incluye la imagen en `cover/` dentro del ZIP y apunta a ella (por ejemplo, `cover/01.jpg`) con el campo `cover` del manifiesto. La app ajusta la imagen al recuadro de la lista.
 
 ## Ejemplo mínimo del manifiesto `setlist.rpseq`
 

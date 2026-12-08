@@ -1346,7 +1346,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
 <div class="rl-main">
   <section class="rl-card">
     <header>
-      <img id="rl_appLogo" src="app-icon.png" alt="StageTracks" style="width:64px;height:64px;object-fit:contain;flex:0 0 64px" />
+      <img id="rl_appLogo" src="app-icon.png" alt="StageCue" style="width:64px;height:64px;object-fit:contain;flex:0 0 64px" />
       <h1>REAPER Control Studio</h1>
     </header>
     <p class="rl-sub">Elige una conexión para abrir tu estudio.</p>
@@ -3960,7 +3960,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
 
       <section id="pTopbar" class="tr pcard">
         <div class="pnav" id="pProjectNav">
-          <img class="plogo" id="pAppLogo" alt="StageTracks" />
+          <img class="plogo" id="pAppLogo" alt="StageCue" />
           <button
             class="tb picon"
             id="pNewProject"
@@ -3983,8 +3983,8 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             class="tb picon"
             id="pImportMedia"
             type="button"
-            title="Importar audio a StageTracks"
-            aria-label="Importar audio a StageTracks"
+            title="Importar audio a StageCue"
+            aria-label="Importar audio a StageCue"
           >
             ⇧
           </button>
@@ -4061,8 +4061,8 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           <button
             class="tb pPadPlaceholder pad-unavailable"
             type="button"
-            title="Pads solo está disponible en StageTracks"
-            aria-label="Pads, disponible solo en StageTracks"
+            title="Pads solo está disponible en StageCue"
+            aria-label="Pads, disponible solo en StageCue"
           >
             PAD<span class="unavailable-diamond" aria-hidden="true">◆</span>
           </button>
@@ -4428,7 +4428,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           const overlay = document.createElement("div");
           overlay.id = "appExitPrompt";
           overlay.style.cssText = "position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:20px;background:#000b;backdrop-filter:blur(5px);font:14px system-ui,sans-serif;color:#eef1f3";
-          overlay.innerHTML = `<section role="alertdialog" aria-modal="true" aria-labelledby="appExitTitle" style="box-sizing:border-box;width:min(440px,100%);padding:22px;background:linear-gradient(160deg,#202326,#151719);border:1px solid #42474c;border-radius:16px;box-shadow:0 24px 70px #000c"><strong id="appExitTitle" style="font-size:19px">Hay cambios sin guardar</strong><p style="margin:10px 0 20px;color:#aeb4ba;line-height:1.5">¿Quieres guardar los cambios antes de cerrar StageTracks?</p><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button type="button" data-cancel style="padding:9px 12px;border:1px solid #484e54;border-radius:9px;background:#25292d;color:#fff;cursor:pointer">Cancelar</button><button type="button" data-discard style="padding:9px 12px;border:1px solid #8d4545;border-radius:9px;background:#482527;color:#fff;cursor:pointer">Deshacer cambios y cerrar</button><button type="button" data-save style="padding:9px 12px;border:1px solid #3fb26f;border-radius:9px;background:#26734a;color:#fff;cursor:pointer">Guardar y cerrar</button></div></section>`;
+          overlay.innerHTML = `<section role="alertdialog" aria-modal="true" aria-labelledby="appExitTitle" style="box-sizing:border-box;width:min(440px,100%);padding:22px;background:linear-gradient(160deg,#202326,#151719);border:1px solid #42474c;border-radius:16px;box-shadow:0 24px 70px #000c"><strong id="appExitTitle" style="font-size:19px">Hay cambios sin guardar</strong><p style="margin:10px 0 20px;color:#aeb4ba;line-height:1.5">¿Quieres guardar los cambios antes de cerrar StageCue?</p><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button type="button" data-cancel style="padding:9px 12px;border:1px solid #484e54;border-radius:9px;background:#25292d;color:#fff;cursor:pointer">Cancelar</button><button type="button" data-discard style="padding:9px 12px;border:1px solid #8d4545;border-radius:9px;background:#482527;color:#fff;cursor:pointer">Deshacer cambios y cerrar</button><button type="button" data-save style="padding:9px 12px;border:1px solid #3fb26f;border-radius:9px;background:#26734a;color:#fff;cursor:pointer">Guardar y cerrar</button></div></section>`;
           document.body.appendChild(overlay);
           overlay.querySelector("[data-cancel]").onclick = () => overlay.remove();
           overlay.querySelector("[data-discard]").onclick = () => {
@@ -5995,7 +5995,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
               if (!wasSilent) {
                 toast(
                   PB
-                    ? "StageTracks no respondio a tiempo. Intenta de nuevo."
+                    ? "StageCue no respondio a tiempo. Intenta de nuevo."
                     : "Sin respuesta del script Lua. En REAPER, deten la instancia anterior y ejecuta la version actualizada REAPER_ProjectName_WebControl.lua.",
                   true,
                 );
@@ -6373,7 +6373,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           setTimeout(() => {
             if (rt.open && rt.track === id && !rt.got)
               $("pRtBody").innerHTML = PB
-                ? '<div class="psub">StageTracks no pudo cargar la informacion de salidas de audio.</div>'
+                ? '<div class="psub">StageCue no pudo cargar la informacion de salidas de audio.</div>'
                 : '<div class="psub">Sin respuesta del script Lua. En REAPER, termina la instancia anterior y ejecuta la version nueva de REAPER_ProjectName_WebControl.lua (routing-v1).</div>';
           }, 3500);
         }
@@ -8233,12 +8233,12 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
                 request.setRequestHeader("Range", `bytes=${from}-${to - 1}`);
                 request.responseType = "blob"; request.timeout = 30000;
                 request.onload = () => {
-                  if (request.status !== 206) { reject(new Error(`StageTracks respondió HTTP ${request.status} al leer el paquete.`)); return; }
-                  if (!(request.getResponseHeader("content-range") || "").startsWith(`bytes ${from}-${to - 1}/`)) { reject(new Error("StageTracks devolvió un bloque distinto al solicitado.")); return; }
+                  if (request.status !== 206) { reject(new Error(`StageCue respondió HTTP ${request.status} al leer el paquete.`)); return; }
+                  if (!(request.getResponseHeader("content-range") || "").startsWith(`bytes ${from}-${to - 1}/`)) { reject(new Error("StageCue devolvió un bloque distinto al solicitado.")); return; }
                   if (!request.response || request.response.size !== to - from) { reject(new Error("El bloque local llegó incompleto.")); return; }
                   resolve(request.response);
                 };
-                request.onerror = () => reject(new Error("Se interrumpió la conexión local con StageTracks."));
+                request.onerror = () => reject(new Error("Se interrumpió la conexión local con StageCue."));
                 request.ontimeout = () => reject(new Error("La lectura local superó los 30 segundos."));
                 request.onabort = () => reject(new Error("Se canceló la lectura local del paquete."));
                 request.send();
@@ -8320,7 +8320,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           if (!communityApiBase()) { toast(communityText("La comunidad no está disponible por ahora.", "The community is unavailable right now."), true); return; }
           const current = songs.list[songs.active] || {}, overlay = document.createElement("div");
           overlay.style.cssText = "position:fixed;inset:0;z-index:12002;display:grid;place-items:center;padding:18px;background:#000b;backdrop-filter:blur(5px);font:14px system-ui,sans-serif;color:#eef1f3";
-          overlay.innerHTML = `<section role="dialog" aria-modal="true" style="box-sizing:border-box;width:min(520px,100%);max-height:90vh;overflow:auto;padding:20px;background:#191c1f;border:1px solid #3b4147;border-radius:16px;box-shadow:0 24px 70px #000c"><header style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:19px">${communityText("Subir secuencia a la comunidad", "Upload a sequence to the community")}</strong><button type="button" data-close style="border:0;background:transparent;color:#c8cdd2;font-size:25px;cursor:pointer">×</button></header><p style="color:#aeb4ba;line-height:1.45">${communityText("En StageTracks puedes subir directamente la secuencia activa de Mi biblioteca. También puedes elegir un archivo .rpseq o .zip. Se sube en bloques y puede pesar hasta 2 GB.", "In StageTracks, upload the active sequence from My Library directly. You can also choose a .rpseq or .zip file. Uploads are chunked and can be up to 2 GB.")}</p><form data-form><label style="display:block;margin:10px 0 5px">${communityText("Nombre de la canción", "Song title")}</label><input name="name" required maxlength="120" value="${String(current.name || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><label style="display:block;margin:10px 0 5px">${communityText("Artista o grupo", "Artist or band")}</label><input name="artist" required maxlength="120" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label style="display:block;margin:10px 0 5px">${communityText("Tonalidad", "Key")}</label><select name="key" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><option value="">—</option>${"C C# Db D D# Eb E F F# Gb G G# Ab A A# Bb B Cm C#m Dbm Dm D#m Ebm Em Fm F#m Gbm Gm G#m Abm Am A#m Bbm Bm".split(" ").map(key => `<option>${key}</option>`).join("")}</select></div><div><label style="display:block;margin:10px 0 5px">BPM</label><input name="bpm" type="number" min="40" max="240" value="${current.tempoKnown ? Math.round(current.tempo) : 120}" required style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label style="display:block;margin:10px 0 5px">${communityText("Compás", "Time signature")}</label><select name="meter" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><option>4/4</option><option>3/4</option><option>6/8</option><option>2/4</option><option>5/4</option><option>7/4</option><option>9/8</option><option>12/8</option></select></div><div><label style="display:block;margin:10px 0 5px">${communityText("Género", "Genre")}</label><select name="genre" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><option>Adoración</option><option>Gospel</option><option>Contemporáneo</option><option>Acústico</option><option>Rock</option><option>Otro</option></select></div></div><label style="display:block;margin:12px 0 5px">${communityText("Paquete .rpseq o .zip", "Sequence package (.rpseq or .zip)")}</label><input name="package" type="file" accept=".rpseq,.zip,application/zip" required><label style="display:block;margin:12px 0 5px">${communityText("Carátula opcional", "Optional cover")}</label><input name="cover" type="file" accept="image/png,image/jpeg,image/webp"><small data-status aria-live="polite" style="display:block;min-height:20px;margin-top:10px;color:#aeb4ba"></small><footer style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" data-cancel style="padding:9px 13px;border:1px solid #3a4046;border-radius:9px;background:#22272b;color:#fff;cursor:pointer">${communityText("Cancelar", "Cancel")}</button><button type="submit" style="padding:9px 14px;border:0;border-radius:9px;background:#2c83df;color:#fff;cursor:pointer">${communityText("Subir", "Upload")}</button></footer></form></section>`;
+          overlay.innerHTML = `<section role="dialog" aria-modal="true" style="box-sizing:border-box;width:min(520px,100%);max-height:90vh;overflow:auto;padding:20px;background:#191c1f;border:1px solid #3b4147;border-radius:16px;box-shadow:0 24px 70px #000c"><header style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:19px">${communityText("Subir secuencia a la comunidad", "Upload a sequence to the community")}</strong><button type="button" data-close style="border:0;background:transparent;color:#c8cdd2;font-size:25px;cursor:pointer">×</button></header><p style="color:#aeb4ba;line-height:1.45">${communityText("En StageCue puedes subir directamente la secuencia activa de Mi biblioteca. También puedes elegir un archivo .rpseq o .zip. Se sube en bloques y puede pesar hasta 2 GB.", "In StageCue, upload the active sequence from My Library directly. You can also choose a .rpseq or .zip file. Uploads are chunked and can be up to 2 GB.")}</p><form data-form><label style="display:block;margin:10px 0 5px">${communityText("Nombre de la canción", "Song title")}</label><input name="name" required maxlength="120" value="${String(current.name || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><label style="display:block;margin:10px 0 5px">${communityText("Artista o grupo", "Artist or band")}</label><input name="artist" required maxlength="120" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label style="display:block;margin:10px 0 5px">${communityText("Tonalidad", "Key")}</label><select name="key" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><option value="">—</option>${"C C# Db D D# Eb E F F# Gb G G# Ab A A# Bb B Cm C#m Dbm Dm D#m Ebm Em Fm F#m Gbm Gm G#m Abm Am A#m Bbm Bm".split(" ").map(key => `<option>${key}</option>`).join("")}</select></div><div><label style="display:block;margin:10px 0 5px">BPM</label><input name="bpm" type="number" min="40" max="240" value="${current.tempoKnown ? Math.round(current.tempo) : 120}" required style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label style="display:block;margin:10px 0 5px">${communityText("Compás", "Time signature")}</label><select name="meter" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><option>4/4</option><option>3/4</option><option>6/8</option><option>2/4</option><option>5/4</option><option>7/4</option><option>9/8</option><option>12/8</option></select></div><div><label style="display:block;margin:10px 0 5px">${communityText("Género", "Genre")}</label><select name="genre" style="box-sizing:border-box;width:100%;padding:10px;border:1px solid #3a4046;border-radius:9px;background:#101214;color:#fff"><option>Adoración</option><option>Gospel</option><option>Contemporáneo</option><option>Acústico</option><option>Rock</option><option>Otro</option></select></div></div><label style="display:block;margin:12px 0 5px">${communityText("Paquete .rpseq o .zip", "Sequence package (.rpseq or .zip)")}</label><input name="package" type="file" accept=".rpseq,.zip,application/zip" required><label style="display:block;margin:12px 0 5px">${communityText("Carátula opcional", "Optional cover")}</label><input name="cover" type="file" accept="image/png,image/jpeg,image/webp"><small data-status aria-live="polite" style="display:block;min-height:20px;margin-top:10px;color:#aeb4ba"></small><footer style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" data-cancel style="padding:9px 13px;border:1px solid #3a4046;border-radius:9px;background:#22272b;color:#fff;cursor:pointer">${communityText("Cancelar", "Cancel")}</button><button type="submit" style="padding:9px 14px;border:0;border-radius:9px;background:#2c83df;color:#fff;cursor:pointer">${communityText("Subir", "Upload")}</button></footer></form></section>`;
           const form = overlay.querySelector("[data-form]"), status = overlay.querySelector("[data-status]"), submit = form.querySelector('[type="submit"]');
           form.elements.artist.value = current.artist || "";
           form.elements.key.value = current.key || "";
@@ -8368,7 +8368,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             let coverFile = data.get("cover");
             if (!coverFile?.size) coverFile = await defaultCoverPromise;
             const packageSize = Number(form.dataset.communityPackageSize);
-            const packageFile = packageSize ? { name: `${String(data.get("name") || "StageTracks")}.zip`, size: packageSize, hostExport: true } : selectedPackage;
+            const packageFile = packageSize ? { name: `${String(data.get("name") || "StageCue")}.zip`, size: packageSize, hostExport: true } : selectedPackage;
             if (!packageFile?.size) { status.textContent = communityText("Selecciona el archivo de secuencia.", "Choose a sequence file."); return; }
             if (packageFile.size > maxCommunityPackageBytes) { status.textContent = communityText("El paquete supera el límite de 2 GB.", "The package exceeds the 2 GB limit."); return; }
             if (coverFile?.size > 8 * 1024 * 1024) { status.textContent = communityText("La carátula debe pesar hasta 8 MB.", "The cover image must be 8 MB or smaller."); return; }
@@ -8641,8 +8641,8 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           const downloadUrl = base + "/api/sequences/" + encodeURIComponent(item.id) + "/download";
           try {
             if (native && !job.token) {
-              const started = await fetch("/host/community/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileName: (item.name || "StageTracks") + ".zip", bytes: job.total }) });
-              if (!started.ok) throw new Error("No se pudo preparar la descarga en StageTracks.");
+              const started = await fetch("/host/community/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileName: (item.name || "StageCue") + ".zip", bytes: job.total }) });
+              if (!started.ok) throw new Error("No se pudo preparar la descarga en StageCue.");
               job.token = (await started.json()).token;
             }
             const transferChunkBytes = 4 * 1024 * 1024;
@@ -8679,7 +8679,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
                   finally { job.writingHost = false; }
                   if (!saved.ok) {
                     const detail = (await saved.text()).trim();
-                    throw new Error(`Falló la transferencia a StageTracks (${saved.status})${detail ? `: ${detail}` : "."}`);
+                    throw new Error(`Falló la transferencia a StageCue (${saved.status})${detail ? `: ${detail}` : "."}`);
                   }
                 } else job.chunks.push(joined);
                 job.written += joined.byteLength;
@@ -8721,12 +8721,12 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
               finally { job.writingHost = false; }
               if (!finished.ok) throw new Error("No se pudo abrir el paquete descargado.");
               markCommunitySequenceInstalled(item);
-              setCommunityDownloadProgress(progress, progressTrack, progressFill, progressLabel, job.written, job.total || job.written, "Descarga completa · abriendo en StageTracks");
-              toast("Descarga completa. StageTracks está preparando la secuencia.");
+              setCommunityDownloadProgress(progress, progressTrack, progressFill, progressLabel, job.written, job.total || job.written, "Descarga completa · abriendo en StageCue");
+              toast("Descarga completa. StageCue está preparando la secuencia.");
               songLibraryOverlay?.remove(); songLibraryOverlay = null;
             } else {
               const blob = new Blob(job.chunks), url = URL.createObjectURL(blob), a = document.createElement("a");
-              a.href = url; a.download = (item.name || "StageTracks") + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+              a.href = url; a.download = (item.name || "StageCue") + ".zip"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 30000);
               setCommunityDownloadProgress(progress, progressTrack, progressFill, progressLabel, job.written, job.total || job.written, "Descarga completa");
               toast("Secuencia descargada.");
             }
@@ -8820,7 +8820,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           overlay.style.cssText = "position:fixed;inset:0;z-index:12030;display:grid;place-items:center;padding:18px;background:#000b;backdrop-filter:blur(5px);font:14px system-ui,sans-serif;color:#eef1f3";
           overlay.innerHTML = `<section role="alertdialog" aria-modal="true" aria-labelledby="deleteLibrarySongTitle" style="box-sizing:border-box;width:min(440px,100%);padding:22px;background:#191c1f;border:1px solid #513c3f;border-radius:16px;box-shadow:0 24px 70px #000c"><strong id="deleteLibrarySongTitle" style="font-size:19px">Eliminar de Mi biblioteca</strong><p data-copy style="margin:12px 0 20px;color:#b8bec4;line-height:1.5"></p><footer style="display:flex;justify-content:flex-end;gap:8px"><button type="button" data-cancel style="padding:9px 12px;border:1px solid #3a4046;border-radius:9px;background:#22272b;color:#fff;cursor:pointer">Cancelar</button><button type="button" data-confirm style="padding:9px 14px;border:1px solid #9a484c;border-radius:9px;background:#713236;color:#fff;cursor:pointer">Eliminar canción</button></footer></section>`;
           const copy = overlay.querySelector("[data-copy]");
-          copy.textContent = `¿Eliminar «${song.name}${song.artist ? " - " + song.artist : ""}» de tu biblioteca? Se borrarán las copias administradas por StageTracks${song.communityId ? " y su paquete de comunidad" : ""}. Los archivos originales fuera de StageTracks se conservarán.`;
+          copy.textContent = `¿Eliminar «${song.name}${song.artist ? " - " + song.artist : ""}» de tu biblioteca? Se borrarán las copias administradas por StageCue${song.communityId ? " y su paquete de comunidad" : ""}. Los archivos originales fuera de StageCue se conservarán.`;
           const close = () => overlay.remove();
           overlay.querySelector("[data-cancel]").onclick = close;
           overlay.querySelector("[data-confirm]").onclick = () => {
@@ -8914,7 +8914,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             const watchdog = setTimeout(() => {
               if (!overlay.isConnected) return;
               saveButton.disabled = false; saveButton.textContent = "Guardar";
-              status.textContent = "StageTracks no confirmó el guardado. Puedes intentarlo de nuevo.";
+              status.textContent = "StageCue no confirmó el guardado. Puedes intentarlo de nuevo.";
             }, 7000);
             sendCmd(`songmeta_${value}_${n}_${d}_1`, false, null, (ok, message) => {
               clearTimeout(watchdog);
@@ -9622,7 +9622,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           "Preferencias de reproducción y cierre": ["Playback and closing preferences", "Preferências de reprodução e encerramento", "Préférences de lecture et de fermeture", "Wiedergabe- und Schließeinstellungen"],
           "Opciones del proyecto": ["Project options", "Opções do projeto", "Options du projet", "Projektoptionen"],
           "Nuevo proyecto": ["New project", "Novo projeto", "Nouveau projet", "Neues Projekt"],
-          "Importar audio a StageTracks": ["Import audio to StageTracks", "Importar audio para o StageTracks", "Importer l'audio dans StageTracks", "Audio in StageTracks importieren"],
+          "Importar audio a StageCue": ["Import audio to StageCue", "Importar audio para o StageCue", "Importer l'audio dans StageCue", "Audio in StageCue importieren"],
           "PROYECTO": ["PROJECT", "PROJETO", "PROJET", "PROJEKT"],
           "Master": ["Master", "Master", "Master", "Master"],
           "Nombre": ["Name", "Nome", "Nom", "Name"],
@@ -9844,7 +9844,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           menu.innerHTML = '<div class="om-head">Opciones del proyecto</div>';
           row("＋", "Nuevo proyecto", () => $("pNewProject")?.click());
           row("↗", "Abrir proyecto…", () => $("pOpenProject")?.click());
-          row("↥", "Importar audio a StageTracks", () => $("pImportMedia")?.click());
+          row("↥", "Importar audio a StageCue", () => $("pImportMedia")?.click());
           menu.classList.add("on");
           menu._anchor = anchor;
           menu._place = () => {
@@ -9970,7 +9970,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
         });
         const stageTracksUpdateInfoUrl = "https://stagetrack-project.vercel.app/downloads/release.json";
         let stageTracksUpdateInfo = null;
-        function compareStageTracksVersions(left, right) {
+        function compareStageCueVersions(left, right) {
           const a = String(left || "0").replace(/^v/i, "").split(/[.+-]/).map(Number);
           const b = String(right || "0").replace(/^v/i, "").split(/[.+-]/).map(Number);
           for (let i = 0; i < Math.max(a.length, b.length); i++) {
@@ -9982,7 +9982,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
         function stageTracksInstallerUrl() {
           return stageTracksUpdateInfo?.installerUrl || "https://github.com/Edu-space-IDC/StageTrack/releases/latest/download/StageTracks-Setup-windows-x64.exe";
         }
-        window.receiveStageTracksUpdateProgress = (percent, message) => {
+        window.receiveStageCueUpdateProgress = (percent, message) => {
           let panel = document.getElementById("stagetracksUpdateProgressToast");
           if (!panel) {
             panel = document.createElement("div"); panel.id = "stagetracksUpdateProgressToast"; panel.setAttribute("role", "status");
@@ -10005,15 +10005,15 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           }
           if (Number(percent) === 100) setTimeout(() => panel?.remove(), 8000);
         };
-        function downloadStageTracksUpdate(autoInstall = false) {
+        function downloadStageCueUpdate(autoInstall = false) {
           const url = stageTracksInstallerUrl();
           if (!url.startsWith("https://github.com/Edu-space-IDC/StageTrack/releases/")) {
             toast("No se pudo abrir el instalador: enlace no reconocido.", true); return;
           }
           window.chrome?.webview?.postMessage("downloadUpdate|" + url + "|" + (autoInstall ? "1" : "0"));
-          toast(autoInstall ? "Descargando la actualización. Al terminar, te pedirá guardar y cerrar StageTracks para aplicarla." : "Descargando el instalador de StageTracks…", false);
+          toast(autoInstall ? "Descargando la actualización. Al terminar, te pedirá guardar y cerrar StageCue para aplicarla." : "Descargando el instalador de StageCue…", false);
         }
-        function showStageTracksUpdateBanner() {
+        function showStageCueUpdateBanner() {
           let banner = document.getElementById("stagetracksUpdateBanner");
           if (!banner) {
             banner = document.createElement("div"); banner.id = "stagetracksUpdateBanner";
@@ -10021,7 +10021,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             const label = document.createElement("strong"); label.dataset.updateLabel = "";
             const download = document.createElement("button"); download.type = "button"; download.textContent = "Descargar";
             download.style.cssText = "padding:8px 12px;border:0;border-radius:8px;background:#2c83df;color:white;font-weight:700;cursor:pointer";
-            download.onclick = downloadStageTracksUpdate;
+            download.onclick = downloadStageCueUpdate;
             const close = document.createElement("button"); close.type = "button"; close.textContent = "×"; close.setAttribute("aria-label", "Cerrar aviso");
             close.style.cssText = "border:0;background:transparent;color:#c8d0d8;font-size:20px;cursor:pointer"; close.onclick = () => banner.remove();
             banner.append(label, download, close); document.body.appendChild(banner);
@@ -10029,9 +10029,9 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           banner.querySelector("[data-update-label]").textContent = `Nueva actualización ${stageTracksUpdateInfo.version} ¿Descargar?`;
         }
         let stageTracksReleaseNotesLoading = false;
-        async function showStageTracksReleaseNotesIfNeeded(releaseInfo) {
+        async function showStageCueReleaseNotesIfNeeded(releaseInfo) {
           const current = String(window.STAGETRACKS_APP_VERSION || "");
-          if (!window.STAGETRACKS_NATIVE || !current || compareStageTracksVersions(releaseInfo?.version, current) !== 0 || localStorage.getItem("stageTracksReleaseNotesVersion") === current || stageTracksReleaseNotesLoading) return;
+          if (!window.STAGETRACKS_NATIVE || !current || compareStageCueVersions(releaseInfo?.version, current) !== 0 || localStorage.getItem("stageTracksReleaseNotesVersion") === current || stageTracksReleaseNotesLoading) return;
           stageTracksReleaseNotesLoading = true;
           try {
             const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 15000);
@@ -10050,7 +10050,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             const close = document.createElement("button"); close.type = "button"; close.textContent = "×"; close.setAttribute("aria-label", "Cerrar novedades"); close.style.cssText = "border:0;background:transparent;color:#c8cdd2;font-size:26px;cursor:pointer";
             const dismiss = () => overlay.remove(); close.onclick = dismiss; overlay.onclick = event => { if (event.target === overlay) dismiss(); };
             header.append(title, close); panel.appendChild(header);
-            const intro = document.createElement("p"); intro.textContent = notes.intro || `La versión ${current} ya está disponible. Incluye correcciones y mejoras para StageTracks y la comunidad.`; intro.style.cssText = "margin:0 0 20px;color:#c8cdd2;line-height:1.55"; panel.appendChild(intro);
+            const intro = document.createElement("p"); intro.textContent = notes.intro || `La versión ${current} ya está disponible. Incluye correcciones y mejoras para StageCue y la comunidad.`; intro.style.cssText = "margin:0 0 20px;color:#c8cdd2;line-height:1.55"; panel.appendChild(intro);
             const addNotesSection = (heading, entries) => {
               const section = document.createElement("section"); section.style.cssText = "margin:18px 0";
               const h = document.createElement("h3"); h.textContent = heading; h.style.cssText = "margin:0 0 8px;font-size:16px"; section.appendChild(h);
@@ -10073,7 +10073,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           } finally { stageTracksReleaseNotesLoading = false; }
         }
         let stageTracksLastUpdateCheck = "idle";
-        async function checkStageTracksUpdate(manual = false) {
+        async function checkStageCueUpdate(manual = false) {
           if (!window.STAGETRACKS_NATIVE) { if (manual) toast("La actualización solo está disponible en la aplicación de escritorio.", true); return false; }
           try {
             const controller = new AbortController();
@@ -10088,15 +10088,15 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             finally { clearTimeout(timeout); }
             stageTracksUpdateInfo = updateInfo;
             const current = window.STAGETRACKS_APP_VERSION || "0.0.0";
-            const hasUpdate = compareStageTracksVersions(stageTracksUpdateInfo.version, current) > 0;
-            if (!hasUpdate) showStageTracksReleaseNotesIfNeeded(stageTracksUpdateInfo);
+            const hasUpdate = compareStageCueVersions(stageTracksUpdateInfo.version, current) > 0;
+            if (!hasUpdate) showStageCueReleaseNotesIfNeeded(stageTracksUpdateInfo);
             if (!hasUpdate) { stageTracksLastUpdateCheck = "current"; if (manual) toast("No hay una nueva actualización disponible.", false); return false; }
             stageTracksLastUpdateCheck = "available";
-            showStageTracksUpdateBanner();
+            showStageCueUpdateBanner();
             if (localStorage.getItem("stageTracksAutoUpdate") === "1") {
               const key = "stageTracksAutoUpdateStarted:" + stageTracksUpdateInfo.version;
               if (localStorage.getItem(key) !== "1") {
-                localStorage.setItem(key, "1"); downloadStageTracksUpdate(true);
+                localStorage.setItem(key, "1"); downloadStageCueUpdate(true);
               }
             } else if (manual) toast(`Nueva actualización disponible: ${stageTracksUpdateInfo.version}.`, false);
             return true;
@@ -10106,7 +10106,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             return false;
           }
         }
-        if (window.STAGETRACKS_NATIVE) setTimeout(() => checkStageTracksUpdate(false), 2200);
+        if (window.STAGETRACKS_NATIVE) setTimeout(() => checkStageCueUpdate(false), 2200);
 
         function openSettingsMenu() {
           let overlay = $("studioSettingsOverlay");
@@ -10186,9 +10186,9 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             { id: "general", title: "Generales", description: "Idioma y comportamiento al cerrar la aplicación.", keys: ["language"] },
             { id: "keyboard", title: "Atajos de teclado", description: "Crea teclas personalizadas para controlar la aplicación.", keys: ["shortcuts"] },
             { id: "midi", title: "Control MIDI", description: "Asigna notas MIDI a acciones de transporte.", keys: ["midi"] },
-            { id: "audio", title: "Audio", description: "Configura el dispositivo y las salidas de audio de StageTracks.", keys: [] },
-            { id: "updates", title: "Actualización", description: "Comprueba y descarga la versión más reciente de StageTracks.", keys: [] },
-            { id: "web-control", title: "Control web", description: "Conecta otro equipo a esta sesión de StageTracks dentro de la misma red.", keys: ["web-control"] }
+            { id: "audio", title: "Audio", description: "Configura el dispositivo y las salidas de audio de StageCue.", keys: [] },
+            { id: "updates", title: "Actualización", description: "Comprueba y descarga la versión más reciente de StageCue.", keys: [] },
+            { id: "web-control", title: "Control web", description: "Conecta otro equipo a esta sesión de StageCue dentro de la misma red.", keys: ["web-control"] }
           ];
           groupDefs.forEach((group, index) => {
             const button = document.createElement("button"); button.type = "button"; button.textContent = group.title; button.dataset.settingsTab = group.id;
@@ -10207,15 +10207,15 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             if (group.id === "updates") {
               const autoRow = document.createElement("div"); autoRow.className = "settings-row";
               const autoCopy = document.createElement("span"); autoCopy.className = "settings-copy";
-              autoCopy.innerHTML = "<strong>Actualizar automáticamente</strong><small>Descarga y abre el instalador al encontrar una versión nueva. Tendrás que guardar y cerrar StageTracks para aplicar el cambio.</small>";
-              const autoSwitch = document.createElement("button"); autoSwitch.type = "button"; autoSwitch.className = "settings-switch"; autoSwitch.setAttribute("role", "switch"); autoSwitch.setAttribute("aria-label", "Actualizar StageTracks automáticamente"); autoSwitch.innerHTML = "<i></i>";
+              autoCopy.innerHTML = "<strong>Actualizar automáticamente</strong><small>Descarga y abre el instalador al encontrar una versión nueva. Tendrás que guardar y cerrar StageCue para aplicar el cambio.</small>";
+              const autoSwitch = document.createElement("button"); autoSwitch.type = "button"; autoSwitch.className = "settings-switch"; autoSwitch.setAttribute("role", "switch"); autoSwitch.setAttribute("aria-label", "Actualizar StageCue automáticamente"); autoSwitch.innerHTML = "<i></i>";
               const updateEnabled = localStorage.getItem("stageTracksAutoUpdate") === "1";
               autoSwitch.setAttribute("aria-checked", updateEnabled ? "true" : "false");
               autoSwitch.onclick = () => {
                 const enabled = autoSwitch.getAttribute("aria-checked") !== "true";
                 autoSwitch.setAttribute("aria-checked", enabled ? "true" : "false");
                 localStorage.setItem("stageTracksAutoUpdate", enabled ? "1" : "0");
-                if (enabled) checkStageTracksUpdate(false);
+                if (enabled) checkStageCueUpdate(false);
               };
               autoRow.append(autoCopy, autoSwitch); page.appendChild(autoRow);
               const updateActions = document.createElement("div"); updateActions.style.cssText = "display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px";
@@ -10226,7 +10226,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
               checkButton.onclick = async () => {
                 checkButton.disabled = true; checkButton.textContent = "Comprobando…"; updateStatus.textContent = "Consultando la versión más reciente…";
                 try {
-                  await checkStageTracksUpdate(true);
+                  await checkStageCueUpdate(true);
                   updateStatus.textContent = stageTracksLastUpdateCheck === "available" ? (localStorage.getItem("stageTracksAutoUpdate") === "1" ? `Nueva versión disponible: ${stageTracksUpdateInfo.version}. La descarga comenzará automáticamente.` : `Nueva versión disponible: ${stageTracksUpdateInfo.version}. Usa «Descargar» en el aviso.`) : stageTracksLastUpdateCheck === "current" ? "No hay una nueva actualización disponible." : "No se pudo comprobar la actualización. Inténtalo de nuevo.";
                 } finally { checkButton.disabled = false; checkButton.textContent = "Comprobar actualización"; }
               };
@@ -10236,7 +10236,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
             if (group.id === "web-control") {
               const info = document.createElement("div");
               info.style.cssText = "padding:14px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff06;color:#c8cdd2;font-size:13px;line-height:1.55";
-              info.innerHTML = '<strong data-web-status>Consultando el servidor…</strong><div data-web-urls style="margin-top:8px;display:grid;gap:6px;overflow-wrap:anywhere"></div><small style="display:block;margin-top:10px;color:#929aa1">El otro equipo debe estar en la misma red. Abre una de estas direcciones en StageTracks o en un navegador. La sesión y el audio permanecen en este equipo.</small>';
+              info.innerHTML = '<strong data-web-status>Consultando el servidor…</strong><div data-web-urls style="margin-top:8px;display:grid;gap:6px;overflow-wrap:anywhere"></div><small style="display:block;margin-top:10px;color:#929aa1">El otro equipo debe estar en la misma red. Abre una de estas direcciones en StageCue o en un navegador. La sesión y el audio permanecen en este equipo.</small>';
               if (window.STAGETRACKS_NATIVE && ["localhost", "127.0.0.1", "::1"].includes(location.hostname)) {
                 const connect = document.createElement("div");
                 connect.style.cssText = "display:flex;gap:8px;margin-top:12px;flex-wrap:wrap";
@@ -10437,10 +10437,10 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
           $("tr").innerHTML =
             `<div class="bpm" id="songBpm" title="Editar BPM y compás" aria-label="Editar BPM y compás"><span class="bpm-head"><span id="bpmValue">${bpm ? Math.round(bpm) : "--"}</span></span><i></i><span id="sigValue">${sigNum}/${sigDen}</span></div>
 <div class="tb time" style="flex:218;min-width:190px;padding:0 8px"><span id="t1">${fmt(pos)}</span><small id="t2">${fmt(0)} / ${fmt(timelineData.duration)}</small></div>
-<button class="tb ${!PB ? "pad-unavailable" : padMode ? "on" : ""}" style="flex:133" id="bpad" title="${!PB ? "Pads solo está disponible en StageTracks" : "Pads"}">PAD${!PB ? '<span class="unavailable-diamond" aria-hidden="true">◆</span>' : ""}</button><button class="tb" style="flex:303" id="bprev" title="${T("Ir al inicio", "Go to start")}">${I.prev}</button><button class="tb" style="flex:403;color:var(--green)" id="bplay" title="${T("Reproducir / pausar", "Play / pause")}">${playing ? I.pause : I.play}</button>
+<button class="tb ${!PB ? "pad-unavailable" : padMode ? "on" : ""}" style="flex:133" id="bpad" title="${!PB ? "Pads solo está disponible en StageCue" : "Pads"}">PAD${!PB ? '<span class="unavailable-diamond" aria-hidden="true">◆</span>' : ""}</button><button class="tb" style="flex:303" id="bprev" title="${T("Ir al inicio", "Go to start")}">${I.prev}</button><button class="tb" style="flex:403;color:var(--green)" id="bplay" title="${T("Reproducir / pausar", "Play / pause")}">${playing ? I.pause : I.play}</button>
 <button class="tb" style="flex:304;color:#ff4d4f" id="bstop" title="${T("Detener", "Stop")}">${I.fade}</button><button class="tb ${editMode ? "on" : ""}" style="flex:133" id="bedit" title="Editar secciones de la canción">EDIT</button><button class="tb" style="flex:134" id="bmenu" title="${T("Opciones", "Options")}">${I.menu}</button><button class="tb" id="bsettings" title="${T("Configuración", "Settings")}" aria-label="${T("Configuración", "Settings")}">${I.settings}</button><button class="tb" id="bhome" style="flex:80;min-width:44px" title="${PB ? "Buscar canción" : "Administrar conexiones"}" aria-label="${PB ? "Buscar canción" : "Administrar conexiones"}">${homeButtonIcon}</button>`;
           $("bpad").onclick = () => {
-            if (!PB) { window.showStageTracksUnavailableDialog?.(); return; }
+            if (!PB) { window.showStageCueUnavailableDialog?.(); return; }
             padMode = !padMode;
             transport();
             mixer(true);
@@ -13179,13 +13179,13 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
     if(!configured)return "";
     try{const u=new URL(configured);return (u.protocol==="https:"||u.protocol==="http:")?u.href:"";}catch(_){return "";}
   }
-  window.showStageTracksUnavailableDialog=function(){
+  window.showStageCueUnavailableDialog=function(){
     let dlg=document.getElementById("stageTracksUnavailableDialog");
     if(!dlg){
       dlg=document.createElement("dialog");dlg.id="stageTracksUnavailableDialog";
       dlg.style.cssText="width:min(440px,calc(100% - 32px));padding:22px;border:1px solid #42484e;border-radius:16px;background:#1b1e21;color:#eef1f3;box-shadow:0 24px 70px #000c;font:14px system-ui,sans-serif";
       const title=document.createElement("h2");title.textContent="Pads no disponible";title.style.cssText="font-size:19px;margin:0 0 10px";
-      const message=document.createElement("p");message.textContent="Esta función solo está disponible en StageTracks. ¿Deseas instalar StageTrack?";message.style.cssText="margin:0 0 20px;color:#c3c9ce;line-height:1.5";
+      const message=document.createElement("p");message.textContent="Esta función solo está disponible en StageCue. ¿Deseas instalar StageCue?";message.style.cssText="margin:0 0 20px;color:#c3c9ce;line-height:1.5";
       const actions=document.createElement("div");actions.style.cssText="display:flex;justify-content:flex-end;gap:9px";
       const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Cancelar";cancel.style.cssText="min-height:40px;padding:0 14px;border:1px solid #4a5056;border-radius:9px;background:#25292d;color:#e8ebed;cursor:pointer";
       const go=document.createElement("button");go.type="button";go.textContent="Instalar";go.style.cssText="min-height:40px;padding:0 14px;border:1px solid #35b978;border-radius:9px;background:#167849;color:white;cursor:pointer";
@@ -13199,7 +13199,7 @@ html.stagetracks-native #rcsL #rl_nativeSplash { display:flex; }
   };
   document.querySelectorAll(".pPadPlaceholder").forEach(button=>{
     button.disabled=false;
-    button.addEventListener("click",()=>window.showStageTracksUnavailableDialog());
+    button.addEventListener("click",()=>window.showStageCueUnavailableDialog());
   });
 
   /* ÚNICO punto de conexión: si tu app (WebView2) necesita otro mecanismo para abrir la URL, cámbialo aquí. */

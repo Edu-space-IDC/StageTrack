@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $installDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$startMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\StageTracks'
+$startMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\StageCue'
+$legacyStartMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\StageTracks'
 $extensionPath = 'HKCU:\Software\Classes\.rpseq'
 $openWithPath = Join-Path $extensionPath 'OpenWithProgids'
 $progId = 'StageTracks.Sequence'
@@ -23,6 +24,8 @@ try {
   [StageTracksShellRefresh]::SHChangeNotify(0x08000000, 0, [IntPtr]::Zero, [IntPtr]::Zero)
 } catch { }
 Remove-Item -LiteralPath $startMenu -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath $legacyStartMenu -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Desktop')) 'StageTracks.lnk') -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Desktop')) 'StageCue.lnk') -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\StageTracks' -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $installDir -Recurse -Force

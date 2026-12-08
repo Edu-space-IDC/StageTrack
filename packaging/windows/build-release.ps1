@@ -25,7 +25,7 @@ Copy-Item -LiteralPath $studioHtml -Destination $controlStudioHtml -Force
 cmake -S $root -B $build
 if ($LASTEXITCODE -ne 0) { throw 'No se pudo actualizar la configuración/iconos de CMake.' }
 cmake --build $build --config $Configuration --target StageTracks
-if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación de StageTracks.' }
+if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación de StageCue.' }
 $studioProject = Join-Path $PSScriptRoot 'ControlStudio/REAPERControlStudio.csproj'
 $studioPublish = Join-Path $build 'ControlStudio_publish'
 New-Item -ItemType Directory -Force -Path $studioPublish | Out-Null
@@ -33,12 +33,12 @@ dotnet publish $studioProject --configuration $Configuration --output $studioPub
 if ($LASTEXITCODE -ne 0) { throw 'Falló la compilación de Reaper Control Studio.' }
 if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $stage, $downloads, $publicDownloads | Out-Null
-Copy-Item -LiteralPath (Join-Path $artifacts 'StageTracks.exe') -Destination $stage
+Copy-Item -LiteralPath (Join-Path $artifacts 'StageCue.exe') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $artifacts 'app-icon.png') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $root 'assets/app-icon.ico') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $artifacts 'Pads') -Destination $stage -Recurse
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'community-config.json') -Destination $stage
-@('StageTracks para Windows x64','','Portable: ejecuta StageTracks.exe desde esta carpeta. Conserva juntos Pads y app-icon.png.','Instalador: crea accesos directos en el escritorio y menú Inicio.','Los proyectos y ajustes del usuario se conservan en %APPDATA%\StageTracks.','Requisito: Windows 10/11 x64 con Microsoft Edge WebView2 Runtime.') | Set-Content -Encoding UTF8 (Join-Path $stage 'LEEME.txt')
+@('StageCue para Windows x64','','Portable: ejecuta StageCue.exe desde esta carpeta. Conserva juntos Pads y app-icon.png.','Instalador: crea accesos directos en el escritorio y menú Inicio.','Los proyectos y ajustes del usuario se conservan en %APPDATA%\StageTracks.','Requisito: Windows 10/11 x64 con Microsoft Edge WebView2 Runtime.') | Set-Content -Encoding UTF8 (Join-Path $stage 'LEEME.txt')
 $portable = Join-Path $downloads 'StageTracks-portable-windows-x64.zip'
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $portable -Force
 $installerStage = Join-Path $build 'StageTracks_installer_stage'

@@ -20,8 +20,8 @@ cmake --build build --config Release
 if errorlevel 1 goto :failed
 
 echo.
-echo Compilacion terminada: build\StageTracks_artefacts\Release\StageTracks.exe
-start "" "%~dp0build\StageTracks_artefacts\Release\StageTracks.exe"
+echo Compilacion terminada: build\StageTracks_artefacts\Release\StageCue.exe
+start "" "%~dp0build\StageTracks_artefacts\Release\StageCue.exe"
 exit /b 0
 
 :failed

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(StageTracks VERSION 0.5.34 LANGUAGES C CXX)
+project(StageCue VERSION 0.5.34 LANGUAGES C CXX)
 
 include(FetchContent)
 FetchContent_Declare(JUCE
@@ -10,16 +10,16 @@ FetchContent_MakeAvailable(JUCE)
 
 # NEEDS_WEBVIEW2: JUCE descarga el SDK de WebView2 (NuGet) en el primer configure y lo enlaza estaticamente.
 juce_add_gui_app(StageTracks
-    PRODUCT_NAME "StageTracks"
-    COMPANY_NAME "StageTracks"
-    BUNDLE_ID "com.stagetracks.player"
+    PRODUCT_NAME "StageCue"
+    COMPANY_NAME "StageCue"
+    BUNDLE_ID "com.stagecue.player"
     VERSION "0.5.34"
     ICON_BIG "${CMAKE_SOURCE_DIR}/assets/app-icon.png"
     ICON_SMALL "${CMAKE_SOURCE_DIR}/assets/app-icon.png"
     NEEDS_WEBVIEW2 TRUE)
 
 # La interfaz (copiada de REAPER Playback) va embebida en el ejecutable.
-juce_add_binary_data(StageTracksWeb SOURCES web/studio.html web/main.js)
+juce_add_binary_data(StageTracksWeb SOURCES web/studio.html web/main.js web/splash.html)
 
 juce_generate_juce_header(StageTracks)
 target_sources(StageTracks PRIVATE
@@ -57,7 +57,7 @@ if(MSVC)
 endif()
 target_compile_definitions(StageTracks PRIVATE
     JUCE_WEB_BROWSER=1 JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1
-    JUCE_USE_CURL=0 JUCE_APPLICATION_NAME_STRING="StageTracks"
+    JUCE_USE_CURL=0 JUCE_APPLICATION_NAME_STRING="StageCue"
     JUCE_APPLICATION_VERSION_STRING="0.5.34")
 target_link_libraries(StageTracks PRIVATE
     StageTracksWeb
@@ -73,4 +73,4 @@ add_custom_command(TARGET StageTracks POST_BUILD
         "${CMAKE_SOURCE_DIR}/Pads" "$<TARGET_FILE_DIR:StageTracks>/Pads"
     COMMAND ${CMAKE_COMMAND} -E copy
         "${CMAKE_SOURCE_DIR}/assets/app-icon.png" "$<TARGET_FILE_DIR:StageTracks>/app-icon.png"
-    COMMENT "Copying chromatic pad loops beside StageTracks")
+    COMMENT "Copying chromatic pad loops beside StageCue")

@@ -142,7 +142,7 @@ void sendFileStream(juce::StreamingSocket& client, const juce::File& file, const
         + "\r\nContent-Type: application/octet-stream\r\nContent-Length: " + juce::String(length)
         + "\r\nAccept-Ranges: bytes\r\n"
         + (partial ? "Content-Range: bytes " + juce::String(start) + "-" + juce::String(end) + "/" + juce::String(fileLength) + "\r\n" : juce::String())
-        + "Content-Disposition: attachment; filename=\"StageTracks-community.rpseq\"\r\nCache-Control: no-store\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\n\r\n";
+        + "Content-Disposition: attachment; filename=\"StageCue-community.rpseq\"\r\nCache-Control: no-store\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\n\r\n";
     auto writeAll = [&](const void* data, int bytes) {
         int sent = 0;
         int stalledMs = 0;
@@ -172,7 +172,7 @@ void sendFileStream(juce::StreamingSocket& client, const juce::File& file, const
 }
 }
 
-WebControlServer::WebControlServer(PlayerBridge& b) : juce::Thread("StageTracks web"), bridge(b)
+WebControlServer::WebControlServer(PlayerBridge& b) : juce::Thread("StageCue web"), bridge(b)
 {
     for (int candidate = 47821; candidate < 47841; ++candidate) {
         auto socket = std::make_unique<juce::StreamingSocket>();
@@ -244,7 +244,7 @@ void WebControlServer::run()
 {
     struct ClientJob final : juce::ThreadPoolJob
     {
-        ClientJob(WebControlServer& s, juce::StreamingSocket* c) : ThreadPoolJob("StageTracks http"), server(s), client(c) {}
+        ClientJob(WebControlServer& s, juce::StreamingSocket* c) : ThreadPoolJob("StageCue http"), server(s), client(c) {}
         JobStatus runJob() override { server.serve(*client); return jobHasFinished; }
         WebControlServer& server;
         std::unique_ptr<juce::StreamingSocket> client;
@@ -318,9 +318,9 @@ void WebControlServer::serve(juce::StreamingSocket& client)
     }
     if (path == "/host/community/start") {
         const auto data = juce::JSON::parse(req.body);
-        const auto rawName = data.getProperty("fileName", juce::String("StageTracks-community.rpseq")).toString();
+        const auto rawName = data.getProperty("fileName", juce::String("StageCue-community.rpseq")).toString();
         auto name = rawName.replaceCharacters("\\/:*?\"<>|", "---------").trim().substring(0, 120);
-        if (name.isEmpty()) name = "StageTracks-community.rpseq";
+        if (name.isEmpty()) name = "StageCue-community.rpseq";
         if (!name.endsWithIgnoreCase(".rpseq") && !name.endsWithIgnoreCase(".zip")) name << ".rpseq";
         const int64_t expected = (int64_t) data.getProperty("bytes", 0);
         if (expected < 0 || expected > (int64_t) (8ULL << 30)) { sendText(client, 413, "application/json; charset=utf-8", "{\"error\":\"El paquete excede el límite de 8 GB.\"}"); return; }

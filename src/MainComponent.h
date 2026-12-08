@@ -35,6 +35,7 @@ private:
     std::unique_ptr<PlayerBridge> bridge;
     std::unique_ptr<WebControlServer> server;
     std::unique_ptr<juce::WebBrowserComponent> browser;
+    std::unique_ptr<juce::WebBrowserComponent> splashBrowser;
     std::unique_ptr<juce::FileChooser> chooser;
     juce::CriticalSection communityExportLock;
     juce::File communityExportFile;
@@ -42,5 +43,6 @@ private:
     int reconnectCooldown = 0;
     bool hadDevice = false;
     bool updateDownloadInProgress = false;
+    int splashTicksRemaining = 6;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MainComponent)
 };
