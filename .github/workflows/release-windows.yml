@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v0.5.34'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -90,7 +91,17 @@ jobs:
             throw
           }
 
+      - name: Upload Windows build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stagecue-windows-build
+          path: |
+            release-artifacts/*
+            public/downloads/Reaper-Control-Studio-Reaper-files.zip
+          if-no-files-found: error
+
       - name: Publish release assets
+        if: startsWith(github.ref, 'refs/tags/')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
