@@ -1,6 +1,6 @@
 {
-  "version": "0.5.37",
-  "intro": "StageCue 0.5.37 actualiza el nombre del instalador y el icono que aparece después de instalarlo.",
+  "version": "0.5.38",
+  "intro": "StageCue 0.5.38 estrena un instalador guiado de Windows con selección de carpeta, accesos directos e icono de StageCue.",
   "implementations": [
     "El instalador y el paquete portable usan el nombre StageCue.",
     "La instalación reemplaza los accesos directos de StageCue para aplicar el icono actualizado."

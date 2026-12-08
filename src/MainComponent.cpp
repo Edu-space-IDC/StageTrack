@@ -322,7 +322,10 @@ void MainComponent::downloadUpdateInstaller(const juce::String& url, bool autoIn
             safe->updateDownloadInProgress = false;
             if (error.isNotEmpty()) { if (safe->bridge) safe->bridge->toast(error, true); return; }
             safe->showUpdateProgress(100, "Descarga completa; abriendo el instalador…");
-            if (!installer.startAsProcess(autoInstall ? "--update" : juce::String())) {
+            const auto installerArguments = autoInstall
+                ? juce::String("/SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS")
+                : juce::String();
+            if (!installer.startAsProcess(installerArguments)) {
                 if (safe->bridge) {
                     const auto message = juce::String("Windows no pudo abrir el instalador descargado.");
                     safe->showUpdateProgress(-2, message);
