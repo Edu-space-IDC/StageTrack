@@ -6,7 +6,7 @@ if (-not $Silent) {
   $answer = [System.Windows.MessageBox]::Show("Instalar StageCue en:`n$installDir`n`n¿Continuar?", 'StageCue Setup', 'YesNo', 'Question')
   if ($answer -ne 'Yes') { exit 0 }
 }
-$payload = Join-Path $PSScriptRoot 'StageTracks-portable-windows-x64.zip'
+$payload = Join-Path $PSScriptRoot 'StageCue-portable-windows-x64.zip'
 if (-not (Test-Path -LiteralPath $payload)) { throw 'No se encontró el paquete portable junto al instalador.' }
 New-Item -ItemType Directory -Force -Path $installDir | Out-Null
 Expand-Archive -LiteralPath $payload -DestinationPath $installDir -Force

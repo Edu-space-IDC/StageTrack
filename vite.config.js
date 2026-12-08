@@ -12,8 +12,8 @@ export default defineConfig({
       configureServer(server) {
         const artifactDir = fileURLToPath(new URL('../../release-artifacts/', import.meta.url));
         const available = new Map([
-          ['StageTracks-Setup-windows-x64.exe', 'StageTracks-Setup-windows-x64.exe'],
-          ['StageTracks-portable-windows-x64.zip', 'StageTracks-portable-windows-x64.zip'],
+          ['StageCue-Setup-windows-x64.exe', 'StageCue-Setup-windows-x64.exe'],
+          ['StageCue-portable-windows-x64.zip', 'StageCue-portable-windows-x64.zip'],
           ['Reaper Control Studio.exe', 'Reaper Control Studio.exe'],
         ]);
         server.middlewares.use((req, res, next) => {
@@ -44,7 +44,7 @@ export default defineConfig({
       name: 'exclude-large-release-assets',
       apply: 'build',
       async closeBundle() {
-        for (const file of ['StageTracks-Setup-windows-x64.exe', 'StageTracks-portable-windows-x64.zip', 'Reaper Control Studio.exe']) {
+        for (const file of ['StageCue-Setup-windows-x64.exe', 'StageCue-portable-windows-x64.zip', 'Reaper Control Studio.exe']) {
           await rm(new URL(`./dist/downloads/${file.split(' ').join('%20')}`, import.meta.url), { force: true });
         }
         const configPath = new URL('./dist/community-config.js', import.meta.url);

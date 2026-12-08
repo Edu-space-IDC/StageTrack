@@ -14,8 +14,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("StageCue Setup")]
 [assembly: AssemblyProduct("StageCue")]
 [assembly: AssemblyCompany("StageCue")]
-[assembly: AssemblyVersion("0.5.36.0")]
-[assembly: AssemblyFileVersion("0.5.36.0")]
+[assembly: AssemblyVersion("0.5.37.0")]
+[assembly: AssemblyFileVersion("0.5.37.0")]
 
 internal static class InstallerBootstrap
 {
@@ -152,7 +152,7 @@ internal sealed class SetupForm : Form
         header.Controls.Add(subtitle);
 
         Label version = new Label();
-        version.Text = "Windows x64 · versión 0.5.36";
+        version.Text = "Windows x64 · versión 0.5.37";
         version.ForeColor = Color.FromArgb(190, 202, 211);
         version.AutoSize = true;
         version.Location = new Point(108, 91);
@@ -508,6 +508,8 @@ internal sealed class SetupForm : Form
         string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
         string legacyDesktopShortcut = Path.Combine(desktop, "StageTracks.lnk");
         if (File.Exists(legacyDesktopShortcut)) File.Delete(legacyDesktopShortcut);
+        string desktopShortcut = Path.Combine(desktop, "StageCue.lnk");
+        if (File.Exists(desktopShortcut)) File.Delete(desktopShortcut);
         Directory.CreateDirectory(startMenu);
         MakeShortcut(Path.Combine(startMenu, "StageCue.lnk"), executable, Path.Combine(installPath, "app-icon.ico"));
         if (createDesktopShortcut)
@@ -523,7 +525,7 @@ internal sealed class SetupForm : Form
             string executable = Path.Combine(installPath, "StageCue.exe");
             string uninstall = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"" + Path.Combine(installPath, "uninstall.ps1") + "\"";
             key.SetValue("DisplayName", "StageCue");
-            key.SetValue("DisplayVersion", "0.5.36");
+            key.SetValue("DisplayVersion", "0.5.37");
             key.SetValue("Publisher", "StageCue");
             key.SetValue("InstallLocation", installPath);
             key.SetValue("DisplayIcon", Path.Combine(installPath, "app-icon.ico"));

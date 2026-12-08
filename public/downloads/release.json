@@ -1,8 +1,8 @@
 {
-  "version": "0.5.36",
-  "portable": "https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.36/StageTracks-portable-windows-x64.zip",
-  "installer": "https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.36/StageTracks-Setup-windows-x64.exe",
-  "installerUrl": "https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.36/StageTracks-Setup-windows-x64.exe",
-  "reaperStudioExe": "https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.36/Reaper.Control.Studio.exe",
-  "updated": "2026-12-08T16:05:11Z"
+    "version":  "0.5.37",
+    "portable":  "https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.37/StageCue-portable-windows-x64.zip",
+    "installer":  "https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.37/StageCue-Setup-windows-x64.exe",
+    "installerUrl":  "https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.37/StageCue-Setup-windows-x64.exe",
+    "reaperStudioExe":  "https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.37/Reaper.Control.Studio.exe",
+    "updated":  "2026-12-08T17:17:04.4901602Z"
 }
