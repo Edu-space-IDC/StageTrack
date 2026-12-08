@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(StageCue VERSION 0.5.38 LANGUAGES C CXX)
+project(StageCue VERSION 0.5.39 LANGUAGES C CXX)
 
 include(FetchContent)
 FetchContent_Declare(JUCE
@@ -13,7 +13,7 @@ juce_add_gui_app(StageTracks
     PRODUCT_NAME "StageCue"
     COMPANY_NAME "StageCue"
     BUNDLE_ID "com.stagecue.player"
-    VERSION "0.5.38"
+    VERSION "0.5.39"
     ICON_BIG "${CMAKE_SOURCE_DIR}/assets/app-icon.png"
     ICON_SMALL "${CMAKE_SOURCE_DIR}/assets/app-icon.png"
     NEEDS_WEBVIEW2 TRUE)
@@ -25,6 +25,7 @@ juce_generate_juce_header(StageTracks)
 target_sources(StageTracks PRIVATE
     src/Main.cpp
     src/MainComponent.cpp
+    src/NativeIntroScreen.cpp
     src/AudioEngine.cpp
     src/PlayerBridge.cpp
     src/WebControlServer.cpp)
@@ -58,7 +59,7 @@ endif()
 target_compile_definitions(StageTracks PRIVATE
     JUCE_WEB_BROWSER=1 JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1
     JUCE_USE_CURL=0 JUCE_APPLICATION_NAME_STRING="StageCue"
-    JUCE_APPLICATION_VERSION_STRING="0.5.38")
+    JUCE_APPLICATION_VERSION_STRING="0.5.39")
 target_link_libraries(StageTracks PRIVATE
     StageTracksWeb
     juce::juce_audio_utils

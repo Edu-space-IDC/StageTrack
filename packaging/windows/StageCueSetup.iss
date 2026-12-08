@@ -1,4 +1,4 @@
-#define AppVersion "0.5.38"
+#define AppVersion "0.5.39"
 #define AppName "StageCue"
 #define AppExe "StageCue.exe"
 
@@ -33,7 +33,7 @@ CloseApplications=yes
 CloseApplicationsFilter=StageCue.exe
 RestartApplications=no
 ChangesAssociations=yes
-VersionInfoVersion=0.5.38.0
+VersionInfoVersion=0.5.39.0
 VersionInfoProductVersion={#AppVersion}
 VersionInfoProductName=StageCue
 VersionInfoDescription=StageCue Setup

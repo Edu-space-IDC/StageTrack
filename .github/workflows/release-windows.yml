@@ -3,7 +3,7 @@ name: Build and publish Windows release
 on:
   push:
     tags:
-      - 'v0.5.38'
+      - 'v*'
   workflow_dispatch:
 
 permissions:
@@ -126,5 +126,5 @@ jobs:
             'release-artifacts/Reaper Control Studio.exe' `
             'public/downloads/Reaper-Control-Studio-Reaper-files.zip' `
             --repo $env:GITHUB_REPOSITORY `
-            --title 'StageCue 0.5.38' `
-            --notes 'StageCue 0.5.38: instalador guiado clásico de Windows con selección de carpeta, accesos directos y el icono nuevo.'
+            --title "StageCue $($env:GITHUB_REF_NAME.TrimStart('v'))" `
+            --notes 'StageCue: intro nativa rediseñada con animación, fondo azul oscuro y efectos de sonido, sin una instancia extra de WebView2.'

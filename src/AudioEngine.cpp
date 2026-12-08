@@ -809,6 +809,62 @@ void AudioEngine::audioDeviceIOCallbackWithContext(const float* const*, int, flo
         }
     }
     mixPads(out, outputs, frames);
+    if (introSoundRequested.exchange(false, std::memory_order_acq_rel)) {
+        introSoundPosition = 0;
+        introSubPhase = 0.0;
+        for (auto& phase : introChimePhase) phase = 0.0;
+        introNoiseLow[0] = introNoiseLow[1] = 0.0f;
+        introSoundActive = true;
+    }
+    if (introSoundActive) {
+        constexpr double pi2 = 6.2831853071795864769;
+        const double soundRate = sr;
+        const double noteStarts[4] { 1.90, 1.90, 2.15, 2.15 };
+        const double noteFrequencies[4] { 880.0, 1320.0, 1175.0, 1760.0 };
+        for (int i = 0; i < frames; ++i) {
+            const double t = (double) introSoundPosition / soundRate;
+            if (t >= 4.8) { introSoundActive = false; break; }
+            if (introSoundMuted.load(std::memory_order_relaxed)) { ++introSoundPosition; continue; }
+
+            float sample = 0.0f;
+            if (t < 2.35) {
+                const double progress = t / 2.35;
+                const double frequency = 48.0 + progress * 58.0;
+                const double envelope = juce::jmin(1.0, t / 0.85) * std::exp(-juce::jmax(0.0, t - 1.2) * 1.0);
+                sample += (float) (std::sin(introSubPhase) * envelope * 0.12);
+                introSubPhase += pi2 * frequency / soundRate;
+            }
+
+            const double sweepA = juce::jlimit(0.0, 1.0, (t - 0.10) / 1.55);
+            const double sweepB = juce::jlimit(0.0, 1.0, (t - 0.55) / 0.95);
+            if ((t >= 0.10 && t < 1.75) || (t >= 0.55 && t < 1.50)) {
+                introNoiseState ^= introNoiseState << 13;
+                introNoiseState ^= introNoiseState >> 17;
+                introNoiseState ^= introNoiseState << 5;
+                const float noise = (float) ((int32_t) introNoiseState / 2147483648.0);
+                const float cutA = (float) (0.018 + sweepA * 0.20);
+                const float cutB = (float) (0.24 - sweepB * 0.18);
+                introNoiseLow[0] += cutA * (noise - introNoiseLow[0]);
+                introNoiseLow[1] += cutB * (noise - introNoiseLow[1]);
+                if (t >= 0.10 && t < 1.75)
+                    sample += introNoiseLow[0] * (float) (std::sin(sweepA * 3.14159265) * 0.28);
+                if (t >= 0.55 && t < 1.50)
+                    sample += (noise - introNoiseLow[1]) * (float) (std::sin(sweepB * 3.14159265) * 0.12);
+            }
+
+            for (int note = 0; note < 4; ++note) {
+                const double age = t - noteStarts[note];
+                if (age < 0.0 || age > 1.55) continue;
+                const double envelope = std::exp(-age * (note < 2 ? 2.2 : 2.8));
+                sample += (float) (std::sin(introChimePhase[note]) * envelope * (note % 2 == 0 ? 0.065 : 0.034));
+                introChimePhase[note] += pi2 * noteFrequencies[note] / soundRate;
+            }
+            const float limited = juce::jlimit(-0.24f, 0.24f, sample);
+            if (out[0] != nullptr) out[0][i] += limited;
+            if (outputs > 1 && out[1] != nullptr) out[1][i] += limited * 0.88f;
+            ++introSoundPosition;
+        }
+    }
     {
         float mp = 0.0f;
         for (int c = 0; c < outputs; ++c) if (out[c] != nullptr) mp = juce::jmax(mp, juce::FloatVectorOperations::findMaximum(out[c], frames), -juce::FloatVectorOperations::findMinimum(out[c], frames));

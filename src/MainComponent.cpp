@@ -114,13 +114,20 @@ MainComponent::MainComponent()
                                                          .withBackgroundColour(juce::Colour(kBg))));
         addAndMakeVisible(*browser);
         browser->goToURL(server->getUrl() + "?launch=" + juce::String((int64_t)juce::Time::getCurrentTime().toMilliseconds()));
-        splashBrowser = std::make_unique<juce::WebBrowserComponent>(
-            Opt{}.withBackend(Opt::Backend::webview2)
-                 .withWinWebView2Options(Opt::WinWebView2{}.withUserDataFolder(userData)
-                                                         .withBackgroundColour(juce::Colour(0xff05030f))));
-        addAndMakeVisible(*splashBrowser);
-        splashBrowser->goToURL(server->getUrl() + "splash.html?launch=" + juce::String((int64_t)juce::Time::getCurrentTime().toMilliseconds()));
     }
+    splashScreen = std::make_unique<NativeIntroScreen>([safe = juce::Component::SafePointer<MainComponent>(this)] {
+        juce::MessageManager::callAsync([safe] {
+            if (safe != nullptr && safe->splashScreen != nullptr) {
+                safe->removeChildComponent(safe->splashScreen.get());
+                safe->splashScreen.reset();
+            }
+        });
+    });
+    splashScreen->onSoundMutedChanged = [safe = juce::Component::SafePointer<MainComponent>(this)](bool muted) {
+        if (safe != nullptr) safe->engine.setIntroSoundMuted(muted);
+    };
+    addAndMakeVisible(*splashScreen);
+    engine.playIntroSound();
     if (!hadDevice) bridge->toast("No hay salida de audio. Usa el botón «Audio» para elegir una.", true);
     startTimer(1000);
 }
@@ -130,7 +137,7 @@ MainComponent::~MainComponent()
     stopTimer();
     devices.removeChangeListener(this);
     browser.reset();
-    splashBrowser.reset();
+    splashScreen.reset();
     server.reset();
     if (bridge) bridge->shutdown();
     devices.removeAudioCallback(&engine);
@@ -165,7 +172,7 @@ void MainComponent::paint(juce::Graphics& g)
 void MainComponent::resized()
 {
     if (browser != nullptr) browser->setBounds(getLocalBounds());
-    if (splashBrowser != nullptr) splashBrowser->setBounds(getLocalBounds());
+    if (splashScreen != nullptr) splashScreen->setBounds(getLocalBounds());
 }
 
 void MainComponent::changeListenerCallback(juce::ChangeBroadcaster*)
@@ -182,10 +189,6 @@ void MainComponent::changeListenerCallback(juce::ChangeBroadcaster*)
 
 void MainComponent::timerCallback()
 {
-    if (splashBrowser != nullptr && --splashTicksRemaining <= 0) {
-        removeChildComponent(splashBrowser.get());
-        splashBrowser.reset();
-    }
     const bool hasDevice = devices.getCurrentAudioDevice() != nullptr;
     if (hadDevice && !hasDevice) {
         engine.setPlaying(false);

@@ -3,6 +3,7 @@
 #include "AudioEngine.h"
 #include "PlayerBridge.h"
 #include "WebControlServer.h"
+#include "NativeIntroScreen.h"
 
 // Ventana principal: aloja la interfaz de REAPER Playback (HTML) en un WebView2 y conecta la pagina con el motor.
 class MainComponent final : public juce::Component, private juce::ChangeListener, private juce::Timer
@@ -35,7 +36,7 @@ private:
     std::unique_ptr<PlayerBridge> bridge;
     std::unique_ptr<WebControlServer> server;
     std::unique_ptr<juce::WebBrowserComponent> browser;
-    std::unique_ptr<juce::WebBrowserComponent> splashBrowser;
+    std::unique_ptr<NativeIntroScreen> splashScreen;
     std::unique_ptr<juce::FileChooser> chooser;
     juce::CriticalSection communityExportLock;
     juce::File communityExportFile;
@@ -43,6 +44,5 @@ private:
     int reconnectCooldown = 0;
     bool hadDevice = false;
     bool updateDownloadInProgress = false;
-    int splashTicksRemaining = 6;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MainComponent)
 };

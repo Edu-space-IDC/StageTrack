@@ -67,6 +67,8 @@ public:
 
     AudioEngine();
     ~AudioEngine() override;
+    void playIntroSound() noexcept { introSoundRequested.store(true, std::memory_order_release); }
+    void setIntroSoundMuted(bool muted) noexcept { introSoundMuted.store(muted, std::memory_order_release); }
     void setPad(int semitone, bool enabled, float gain, int bank) noexcept;
     int getActivePad() const noexcept { const int active = activePad.load(std::memory_order_acquire); return active < 0 ? -1 : active % 12; }
     int getActivePadBank() const noexcept { const int active = activePad.load(std::memory_order_acquire); return active < 0 ? -1 : active / 12; }
@@ -173,6 +175,12 @@ private:
     std::atomic<uint64_t> decodedBytes { 0 };
     std::atomic<float> masterPeak { 0.0f };
     std::atomic<float> padPeak { 0.0f };
+    std::atomic<bool> introSoundRequested { false }, introSoundMuted { false };
+    bool introSoundActive = false;
+    int64_t introSoundPosition = 0;
+    double introSubPhase = 0.0, introChimePhase[4] {};
+    float introNoiseLow[2] {};
+    uint32_t introNoiseState = 0x7f4a7c15u;
     void routeTo(const Track::HwOut&, const float* l, const float* r, float* const* out, int outputs, int off, int n, float extra) const noexcept;
     void mixPads(float* const* out, int outputs, int frames) noexcept;
     struct PadVoice {

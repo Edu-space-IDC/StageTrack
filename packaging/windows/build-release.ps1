@@ -1,5 +1,6 @@
 param([string]$Configuration = 'Release')
 $ErrorActionPreference = 'Stop'
+$version = '0.5.39'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $build = Join-Path $root 'build'
 $stage = Join-Path $build 'StageTracks_release_stage'
@@ -63,7 +64,8 @@ $installerOutput = & $iscc '/Qp' $installerScript 2>&1
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $targetName)) {
     throw "No se pudo compilar el instalador guiado de StageCue. $(($installerOutput | Out-String).Trim())"
 }
-$releaseJson = [ordered]@{version='0.5.38';portable='https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.38/StageCue-portable-windows-x64.zip';installer='https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.38/StageCue-Setup-windows-x64.exe';installerUrl='https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.38/StageCue-Setup-windows-x64.exe';reaperStudioExe='https://github.com/Edu-space-IDC/StageTrack/releases/download/v0.5.38/Reaper.Control.Studio.exe';updated=(Get-Date).ToUniversalTime().ToString('o')} | ConvertTo-Json
+$releaseBase = "https://github.com/Edu-space-IDC/StageTrack/releases/download/v$version"
+$releaseJson = [ordered]@{version=$version;portable="$releaseBase/StageCue-portable-windows-x64.zip";installer="$releaseBase/StageCue-Setup-windows-x64.exe";installerUrl="$releaseBase/StageCue-Setup-windows-x64.exe";reaperStudioExe="$releaseBase/Reaper.Control.Studio.exe";updated=(Get-Date).ToUniversalTime().ToString('o')} | ConvertTo-Json
 [System.IO.File]::WriteAllText((Join-Path $publicDownloads 'release.json'), $releaseJson, [System.Text.UTF8Encoding]::new($false))
 $publicAssets = Join-Path $site 'public/assets'
 Copy-Item -LiteralPath (Join-Path $root 'assets/app-icon.png') -Destination (Join-Path $publicAssets 'app-icon.png') -Force
