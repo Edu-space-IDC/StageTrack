@@ -14,8 +14,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("StageCue Setup")]
 [assembly: AssemblyProduct("StageCue")]
 [assembly: AssemblyCompany("StageCue")]
-[assembly: AssemblyVersion("0.5.34.0")]
-[assembly: AssemblyFileVersion("0.5.34.0")]
+[assembly: AssemblyVersion("0.5.35.0")]
+[assembly: AssemblyFileVersion("0.5.35.0")]
 
 internal static class InstallerBootstrap
 {
@@ -152,7 +152,7 @@ internal sealed class SetupForm : Form
         header.Controls.Add(subtitle);
 
         Label version = new Label();
-        version.Text = "Windows x64 · versión 0.5.34";
+        version.Text = "Windows x64 · versión 0.5.35";
         version.ForeColor = Color.FromArgb(190, 202, 211);
         version.AutoSize = true;
         version.Location = new Point(108, 91);
@@ -523,7 +523,7 @@ internal sealed class SetupForm : Form
             string executable = Path.Combine(installPath, "StageCue.exe");
             string uninstall = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"" + Path.Combine(installPath, "uninstall.ps1") + "\"";
             key.SetValue("DisplayName", "StageCue");
-            key.SetValue("DisplayVersion", "0.5.34");
+            key.SetValue("DisplayVersion", "0.5.35");
             key.SetValue("Publisher", "StageCue");
             key.SetValue("InstallLocation", installPath);
             key.SetValue("DisplayIcon", Path.Combine(installPath, "app-icon.ico"));

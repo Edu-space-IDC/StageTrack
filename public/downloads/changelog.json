@@ -1,12 +1,12 @@
 {
-  "version": "0.5.34",
-  "intro": "StageCue 0.5.34 muestra el progreso de descarga al actualizar.",
+  "version": "0.5.35",
+  "intro": "StageCue 0.5.35 estrena identidad visual y animación de inicio.",
   "implementations": [
-    "La barra de actualización ahora refleja el progreso recibido por la aplicación.",
-    "Cuando el servidor no indica el tamaño total, muestra los MB descargados y una barra animada."
+    "El programa ahora se presenta como StageCue en sus títulos, ventanas y recursos visuales.",
+    "Se incorporó el nuevo icono de StageCue y una animación de inicio."
   ],
   "fixes": [
-    "Se corrigió la falta de actualizaciones visibles durante la descarga del instalador."
+    "Se actualizaron los enlaces de descarga para la versión 0.5.35."
   ],
   "feedbackUrl": "https://stagetrack-project.vercel.app/?feedback=1#feedback"
 }

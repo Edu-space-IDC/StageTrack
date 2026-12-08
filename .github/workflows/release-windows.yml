@@ -3,7 +3,7 @@ name: Build and publish Windows release
 on:
   push:
     tags:
-      - 'v0.5.34'
+      - 'v0.5.35'
   workflow_dispatch:
 
 permissions:
@@ -113,5 +113,5 @@ jobs:
             'release-artifacts/Reaper Control Studio.exe' `
             'public/downloads/Reaper-Control-Studio-Reaper-files.zip' `
             --repo $env:GITHUB_REPOSITORY `
-            --title 'StageTracks 0.5.34' `
-            --notes 'Shows live update download progress in the app and uses an animated progress indicator when the server does not report the installer size.'
+            --title 'StageCue 0.5.35' `
+            --notes 'StageCue 0.5.35: nueva identidad de StageCue, icono renovado y animación de inicio.'
