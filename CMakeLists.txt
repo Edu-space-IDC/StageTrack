@@ -14,8 +14,8 @@ juce_add_gui_app(StageTracks
     COMPANY_NAME "StageCue"
     BUNDLE_ID "com.stagecue.player"
     VERSION "0.5.36"
-    ICON_BIG "${CMAKE_SOURCE_DIR}/assets/app-icon.ico"
-    ICON_SMALL "${CMAKE_SOURCE_DIR}/assets/app-icon.ico"
+    ICON_BIG "${CMAKE_SOURCE_DIR}/assets/app-icon.png"
+    ICON_SMALL "${CMAKE_SOURCE_DIR}/assets/app-icon.png"
     NEEDS_WEBVIEW2 TRUE)
 
 # La interfaz (copiada de REAPER Playback) va embebida en el ejecutable.
