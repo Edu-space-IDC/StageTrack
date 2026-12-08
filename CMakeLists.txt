@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(StageCue VERSION 0.5.35 LANGUAGES C CXX)
+project(StageCue VERSION 0.5.36 LANGUAGES C CXX)
 
 include(FetchContent)
 FetchContent_Declare(JUCE
@@ -13,13 +13,13 @@ juce_add_gui_app(StageTracks
     PRODUCT_NAME "StageCue"
     COMPANY_NAME "StageCue"
     BUNDLE_ID "com.stagecue.player"
-    VERSION "0.5.35"
-    ICON_BIG "${CMAKE_SOURCE_DIR}/assets/app-icon.png"
-    ICON_SMALL "${CMAKE_SOURCE_DIR}/assets/app-icon.png"
+    VERSION "0.5.36"
+    ICON_BIG "${CMAKE_SOURCE_DIR}/assets/app-icon.ico"
+    ICON_SMALL "${CMAKE_SOURCE_DIR}/assets/app-icon.ico"
     NEEDS_WEBVIEW2 TRUE)
 
 # La interfaz (copiada de REAPER Playback) va embebida en el ejecutable.
-juce_add_binary_data(StageTracksWeb SOURCES web/studio.html web/main.js web/splash.html)
+juce_add_binary_data(StageTracksWeb SOURCES web/studio.html web/main.js web/splash.html assets/app-icon.png)
 
 juce_generate_juce_header(StageTracks)
 target_sources(StageTracks PRIVATE
@@ -58,7 +58,7 @@ endif()
 target_compile_definitions(StageTracks PRIVATE
     JUCE_WEB_BROWSER=1 JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1
     JUCE_USE_CURL=0 JUCE_APPLICATION_NAME_STRING="StageCue"
-    JUCE_APPLICATION_VERSION_STRING="0.5.35")
+    JUCE_APPLICATION_VERSION_STRING="0.5.36")
 target_link_libraries(StageTracks PRIVATE
     StageTracksWeb
     juce::juce_audio_utils

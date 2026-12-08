@@ -1,12 +1,12 @@
 {
-  "version": "0.5.35",
-  "intro": "StageCue 0.5.35 estrena identidad visual y animación de inicio.",
+  "version": "0.5.36",
+  "intro": "StageCue 0.5.36 corrige la animación de inicio y aplica el icono nuevo al programa.",
   "implementations": [
-    "El programa ahora se presenta como StageCue en sus títulos, ventanas y recursos visuales.",
-    "Se incorporó el nuevo icono de StageCue y una animación de inicio."
+    "El icono de StageCue se muestra en el ejecutable instalado, la ventana y los accesos directos.",
+    "La animación de inicio se carga desde el servidor local de StageCue."
   ],
   "fixes": [
-    "Se actualizaron los enlaces de descarga para la versión 0.5.35."
+    "Se corrigió la codificación de la animación que impedía que WebView2 la mostrara."
   ],
   "feedbackUrl": "https://stagetrack-project.vercel.app/?feedback=1#feedback"
 }

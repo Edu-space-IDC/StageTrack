@@ -1,4 +1,5 @@
 #include <JuceHeader.h>
+#include "BinaryData.h"
 #include "MainComponent.h"
 #if JUCE_WINDOWS
 #include <windows.h>
@@ -26,6 +27,7 @@ public:
     public:
         explicit Window(juce::Array<juce::File> files) : DocumentWindow("StageCue", juce::Colour(0xff07080a), DocumentWindow::allButtons)
         {
+            setIcon(juce::ImageFileFormat::loadFrom(BinaryData::app_icon_png, (size_t) BinaryData::app_icon_pngSize));
             setUsingNativeTitleBar(true); setContentOwned(new MainComponent(), true);
             setResizable(true,true);setResizeLimits(520,480,10000,10000);
             const auto* display=juce::Desktop::getInstance().getDisplays().getPrimaryDisplay();

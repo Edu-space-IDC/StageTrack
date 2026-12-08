@@ -281,6 +281,7 @@ void WebControlServer::serve(juce::StreamingSocket& client)
     if (!req.ok) return;
     const auto path = req.path.upToFirstOccurrenceOf("?", false, false);
     if (path == "/" || path == "/index.html") { sendText(client, 200, "text/html; charset=utf-8", page()); return; }
+    if (path == "/splash.html") { sendResponse(client, 200, "text/html; charset=utf-8", BinaryData::splash_html, BinaryData::splash_htmlSize); return; }
     if (path == "/main.js") { sendResponse(client, 200, "application/javascript; charset=utf-8", BinaryData::main_js, BinaryData::main_jsSize); return; }
     if (path == "/app-icon.png") {
         juce::MemoryBlock icon;

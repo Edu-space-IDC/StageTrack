@@ -119,8 +119,7 @@ MainComponent::MainComponent()
                  .withWinWebView2Options(Opt::WinWebView2{}.withUserDataFolder(userData)
                                                          .withBackgroundColour(juce::Colour(0xff05030f))));
         addAndMakeVisible(*splashBrowser);
-        const juce::MemoryBlock splashHtml(BinaryData::splash_html, (size_t) BinaryData::splash_htmlSize);
-        splashBrowser->goToURL("data:text/html;charset=utf-8;base64," + splashHtml.toBase64Encoding());
+        splashBrowser->goToURL(server->getUrl() + "splash.html?launch=" + juce::String((int64_t)juce::Time::getCurrentTime().toMilliseconds()));
     }
     if (!hadDevice) bridge->toast("No hay salida de audio. Usa el botón «Audio» para elegir una.", true);
     startTimer(1000);
